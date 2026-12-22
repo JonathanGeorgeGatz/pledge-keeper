@@ -1,0 +1,53 @@
+THE PLEDGE KEEPER — the exact prompts from Episode 58, word for word.
+(Build arc: the data was the trap. The build was never hard — reading the export was.)
+
+================================================================= PROMPT 1 — the lazy sentence
+Build me a single-file HTML tool for a small nonprofit: it loads our donation export
+CSV and our pledge list CSV and shows how much of what was pledged we collected this
+year, with a total and a leaderboard of our most generous donors.
+
+(The result is v1.html. It read all 239 rows of the gifts export as money coming in —
+refunds included, and the processor's weekly batch deposits included, which restate the
+same card gifts a second time. It reported 108.5% collected and crowned "Cardinal
+processing deposit" the most generous donor of the year, and bragged that it skipped
+zero rows.)
+
+================================================================= PROMPT 2 — the overcorrection
+Your report counted the processor's weekly batch deposit rows as donations. Those are
+sweeps of card gifts already in the file. Rebuild it so it never trusts a row it can't
+verify: skip the batches, only credit money that names the pledge it belongs to, and
+show me exactly who still owes what from the pledge list, donor by donor, so we can
+follow up.
+
+(The result is v2.html. It skipped the batches — and swore off trust altogether: any
+gift without a pledge reference credited no one and was flagged an "undocumented
+payment" (66 of them); cancelled pledges still "owed"; a garbled pledge row was billed
+at face value; and it invented arrears interest at 1.5% a month. Verdict: donors owe
+$13,014.13, thirty demand letters recommended.)
+
+================================================================= PROMPT 3 — the rules, written down
+Start over from the attached SPEC.md and build exactly what it says, nothing more:
+
+- Money moves in integer cents. A date that names no real calendar day is refused with
+  its file and line number. Duplicate ids hold every copy. Rows the tool refuses are
+  listed, never guessed at.
+- Kind column decides everything: gift, refund, or batch. A batch row is PARKED — shown
+  with its total, never added, because it restates gifts already in the file. Refunds
+  subtract from the same donor's money before anything applies.
+- Gifts with a pledge reference apply to that pledge; the rest apply to the donor's
+  pledges oldest-first. A donor with no pledge goes on their own shelf.
+- Every pledge answers to ITS OWN schedule: monthly installments step by calendar month
+  (day-clamped) from its start date; due = installments landed by the as-of date, minus
+  the grace dial. One verdict per pledge, worst first: STILL CHARGING a cancelled donor,
+  OVERPAID, NEVER STARTED, STALLED, BEHIND, ON SCHEDULE. Money the charity owes BACK
+  (post-cancel charges, overpayments) goes on its own shelf, flagged loudest.
+- Dials: grace 0/15/30 days · forgive gaps up to $0/$10/$25 · stalled after 2/3/5 misses.
+- Banner: DO NOT BUDGET ON THESE PLEDGES past 10% of due off schedule.
+- Self-audit on every run: one verdict per pledge; due = collected + off-schedule +
+  forgiven to the cent; refusals within 10% per file; order-independent output. If the
+  self-audit fails or more than 10% of a file is unreadable, print DO NOT TRUST THIS
+  AUDIT and withhold every finding.
+
+(The result is tool.html, the engine shipped in this folder as engine.js, verified
+against an independent Python implementation — checker.py — across 11 runs and nearly
+three thousand compared values, with zero disagreements.)

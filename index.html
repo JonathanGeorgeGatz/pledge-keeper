@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Pledge Keeper — free pledge &amp; recurring-gift audit for small nonprofits</title>
+<link rel="icon" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="5" fill="%23283569"/><rect x="5" y="10" width="5" height="12" rx="1.5" fill="%23f6f1e6"/><rect x="12" y="10" width="5" height="12" rx="1.5" fill="%23f6f1e6"/><rect x="19" y="10" width="5" height="12" rx="1.5" fill="%23f6f1e6"/><rect x="5" y="15.6" width="19" height="0.8" fill="%23283569" opacity="0.5"/><circle cx="27.5" cy="12" r="2.2" fill="%232f8f4e"/></svg>'>
+<meta property="og:title" content="The Pledge Keeper — is the year-end report counting dollars twice?">
+<meta property="og:description" content="Free offline audit for small nonprofits: every pledge judged against its own schedule, batch deposits parked, refunds netted, cancelled donors protected.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://jonathangeorgegatz.github.io/pledge-keeper/">
+<meta property="og:image" content="https://jonathangeorgegatz.github.io/pledge-keeper/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:site_name" content="Build It With AI — free tools">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="The Pledge Keeper — is the year-end report counting dollars twice?">
+<meta name="twitter:description" content="Every pledge judged against its own schedule. One file, no internet, no account.">
+<meta name="twitter:image" content="https://jonathangeorgegatz.github.io/pledge-keeper/og.png">
+<style>
+:root{--bg:#f6f1e6;--panel:#fffdf7;--ink:#1d2230;--dim:#5c6172;--line:#e3dcc9;
+--board:#283569;--board2:#2f3d78;--boardline:#45538f;--boardink:#f6f1e6;--boarddim:#aeb8df;
+--green:#2f8f4e;--red:#b3362b;
+--mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+--sans:-apple-system,"Segoe UI",Inter,Helvetica,Arial,sans-serif}
+@media (prefers-color-scheme:dark){:root{--bg:#141830;--panel:#1b2140;--ink:#eef0f6;--dim:#a7acbd;--line:#2d3558;--green:#4fae73}}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 var(--sans)}
+.allt-strip{display:none;background:var(--board);color:var(--boardink);text-align:center;padding:9px;font:700 13px var(--mono);letter-spacing:.08em;text-transform:uppercase;text-decoration:none}
+@media(max-width:640px){.allt-strip{display:block}}
+.hero{background:var(--board);color:var(--boardink);padding:46px 20px 40px;border-bottom:4px solid var(--green)}
+.in{max-width:900px;margin:0 auto}
+.eyebrow{font:700 12px var(--mono);letter-spacing:.15em;text-transform:uppercase;color:#8fd3a8}
+.hero .pill{float:right;font:700 11px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--boarddim);border:1px solid var(--boardline);border-radius:999px;padding:4px 11px}
+h1{font:800 clamp(30px,5.2vw,48px)/1.06 var(--sans);letter-spacing:-.025em;margin:10px 0 12px;max-width:21ch}
+.hero p{color:var(--boarddim);max-width:62ch;font-size:16.5px}
+.tote{display:flex;gap:5px;align-items:center;margin-top:16px;flex-wrap:wrap}
+.tote .d{background:#f6f1e6;color:#1d2230;border-radius:6px;min-width:34px;padding:7px 3px;text-align:center;font:800 26px/1 var(--mono);box-shadow:inset 0 -2px 0 rgba(0,0,0,.18);position:relative}
+.tote .d::after{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:rgba(29,34,48,.25)}
+.tote .s{color:#f6f1e6;font:800 26px/1 var(--mono)}
+.tote small{flex-basis:100%;color:var(--boarddim);font-size:13px}
+.cta{display:inline-block;background:var(--green);color:#f3fbf5;font:800 15px var(--sans);letter-spacing:.02em;padding:14px 26px;border-radius:9px;text-decoration:none;margin-top:20px}
+.cta.ghost{background:none;color:var(--boardink);border:1px solid var(--boardline);margin-left:8px}
+main{max-width:900px;margin:0 auto;padding:34px 20px 60px}
+h2{font:800 15px var(--mono);letter-spacing:.1em;text-transform:uppercase;margin:26px 0 8px}
+ul{margin:8px 0 8px 20px}
+li{margin:5px 0}
+a{color:var(--green)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:12px 0}
+.mono{font:12.5px var(--mono);color:var(--dim)}
+footer{max-width:900px;margin:0 auto;padding:0 20px 50px;font-size:12.5px;color:var(--dim)}
+footer a{color:var(--dim)}
+</style></head><body>
+<a class="allt-strip" href="https://jonathangeorgegatz.github.io/tools/">&larr; All free tools</a>
+<div class="hero"><div class="in">
+<span class="pill">free &middot; offline &middot; no account</span>
+<div class="eyebrow">Build It With AI &middot; Episode 58</div>
+<h1>The year-end report said 108.5% collected. The donors never sent it.</h1>
+<p>A food pantry, two exports, and a leaderboard whose most generous donor was the payment processor's own Friday deposit row. The Pledge Keeper reads your pledge list and your gifts export and judges every pledge against its own schedule — batch rows parked, refunds netted, cancelled donors protected.</p>
+<div class="tote">
+  <span class="s">$</span><span class="d">4</span><span class="s">,</span><span class="d">6</span><span class="d">1</span><span class="d">8</span><span class="s">.</span><span class="d">0</span><span class="d">0</span>
+  <small>promised money off schedule at the sample charity — 19.54% of everything due, under a report that said "ahead of plan"</small>
+</div>
+<a class="cta" href="tool.html">Open the tool</a>
+<a class="cta ghost" href="Pledge_Keeper_KIT.zip">Download everything (zip)</a>
+</div></div>
+<main>
+<h2>What it finds</h2>
+<div class="card"><ul>
+<li><b>Stalled monthly gifts</b> — paid perfectly for months, then silence. That shape is almost always an expired card, and it names the donor so one kind call can fix it.</li>
+<li><b>Pledges that never started, and pledges running behind</b> — each judged against its own start date and schedule, never against the year's grand total.</li>
+<li><b>Money the charity owes back</b>, flagged louder than anything owed in: a cancelled donor whose card kept getting charged, and an overpaid pledge.</li>
+<li><b>The processor's batch rows, parked</b> — listed with their total, never added, because a weekly deposit restates gifts already in the file.</li>
+</ul></div>
+<h2>What it refuses to do</h2>
+<div class="card"><ul>
+<li>It never guesses: a date that names no real calendar day, an unreadable amount, a duplicate id — refused out loud, with the file and line number.</li>
+<li>If more than one row in ten can't be read, it withholds the findings entirely — <span class="mono">DO NOT TRUST THIS AUDIT</span> — because an audit that cannot read the files does not get to accuse anyone.</li>
+<li>It audits itself on every run: one verdict per pledge, and due = collected + off-schedule + forgiven, to the cent.</li>
+</ul></div>
+<h2>In the folder</h2>
+<div class="card"><ul>
+<li><a href="tool.html">The tool</a> — one HTML file, works with the internet off.</li>
+<li><a href="prompts.html">The exact prompts</a> from the episode (<span class="mono">prompts.txt</span> in the zip).</li>
+<li>The sample charity, the deliberately re-saved (wrecked) export, the independent Python checker (<span class="mono">checker.py</span>), the written <span class="mono">SPEC.md</span>, and both wrong builds — <a href="v1.html">v1</a> and <a href="v2.html">v2</a> — runnable, bugs intact.</li>
+</ul></div>
+</main>
+<footer>The Pledge Keeper &middot; built on <a href="https://www.youtube.com/@jonathangatz">Build It With AI</a> &middot; it reads your files and changes nothing — bookkeeping, not legal or fundraising advice. The sample charity (Juniper Hollow Food Pantry) and every donor in it are fictional; problems were planted to test the build. &middot; <a href="https://jonathangeorgegatz.github.io/tools/">All free tools</a></footer>
+</body></html>

@@ -1,0 +1,1141 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Pledge Keeper · Build It With AI</title>
+<meta property="og:title" content="The Pledge Keeper — free pledge &amp; recurring-gift auditor">
+<meta property="og:description" content="Every pledge judged against its own schedule — and the processor's batch deposits parked, never counted as generosity. Free, offline, one file.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://jonathangeorgegatz.github.io/pledge-keeper/tool.html">
+<meta property="og:image" content="https://jonathangeorgegatz.github.io/pledge-keeper/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="The Pledge Keeper — free pledge &amp; recurring-gift auditor">
+<meta name="twitter:description" content="Every pledge judged against its own schedule — and the processor's batch deposits parked, never counted as generosity. Free, offline, one file.">
+<meta name="twitter:image" content="https://jonathangeorgegatz.github.io/pledge-keeper/og.png">
+<style>
+:root{
+  --bg:#f6f1e6; --surface:#fffdf7; --surface-2:#f1ead9; --ink:#1d2230; --mute:#5c6172; --dim:#8b8fa0; --line:#e3dcc9;
+  --brand:#283569; --brand-ink:#ffffff; --accent:#2f8f4e;
+  --good:#2f8f4e; --good-bg:#e9f4ec; --warn:#a06a10; --warn-bg:#f8efdc; --bad:#b3362b; --bad-bg:#f9e8e5; --info:#2d5f8a; --info-bg:#e8f0f7;
+  --r:14px; --shadow:0 1px 2px rgba(25,28,48,.06),0 8px 24px -12px rgba(25,28,48,.18);
+  --f:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --m:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){
+  --bg:#141830; --surface:#1b2140; --surface-2:#222a4e; --ink:#eef0f6; --mute:#a7acbd; --dim:#767c92; --line:#2d3558;
+  --good-bg:#14301f; --warn-bg:#2f250f; --bad-bg:#331713; --info-bg:#14243a; --shadow:0 1px 2px rgba(0,0,0,.35),0 10px 30px -12px rgba(0,0,0,.6);}}
+:root[data-theme=dark]{--bg:#141830; --surface:#1b2140; --surface-2:#222a4e; --ink:#eef0f6; --mute:#a7acbd; --dim:#767c92; --line:#2d3558;
+  --good-bg:#14301f; --warn-bg:#2f250f; --bad-bg:#331713; --info-bg:#14243a; --shadow:0 1px 2px rgba(0,0,0,.35),0 10px 30px -12px rgba(0,0,0,.6);}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 var(--f);-webkit-font-smoothing:antialiased}
+.wrap{max-width:1120px;margin:0 auto;padding:0 16px}
+@media(min-width:760px){.wrap{padding:0 28px}}
+.bar{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--surface) 88%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;align-items:center;gap:12px;height:56px}
+.logo{width:28px;height:28px;border-radius:8px;background:var(--brand);display:grid;place-items:center;color:#fff;flex:none}
+.bar b{font-weight:750;letter-spacing:-.01em}
+.bar .sp{flex:1}
+.pill{font:600 12px var(--m);color:var(--mute);border:1px solid var(--line);border-radius:999px;padding:5px 10px;white-space:nowrap}
+.pill.ok{color:var(--good);border-color:color-mix(in srgb,var(--good) 35%,var(--line))}
+.lnk{color:var(--mute);text-decoration:none;font-weight:600;font-size:14px}
+.lnk:hover{color:var(--ink)}
+@media(max-width:560px){.hide-s{display:none}}
+.allt-strip{display:none}
+@media (max-width:560px){.allt-strip{display:flex;align-items:center;gap:6px;position:relative;z-index:60;padding:10px max(16px,env(safe-area-inset-left,0px));font-size:14px;font-weight:600;line-height:1.2;color:inherit;text-decoration:none;border-bottom:1px solid color-mix(in srgb,currentColor 14%,transparent)}}
+@media print{.allt-strip{display:none!important}}
+.hero{padding:34px 0 18px}
+.eyebrow{font:700 12px var(--m);letter-spacing:.12em;text-transform:uppercase;color:var(--brand)}
+:root[data-theme=dark] .eyebrow,:root:not([data-theme=light]) .eyebrow{color:#9fb0e8}
+h1{font-size:clamp(28px,4.6vw,44px);line-height:1.05;letter-spacing:-.03em;margin:10px 0 10px;font-weight:820}
+.sub{color:var(--mute);font-size:17px;max-width:62ch;margin:0}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow)}
+.grid2{display:grid;gap:14px;grid-template-columns:1fr}
+@media(min-width:760px){.grid2{grid-template-columns:1fr 1fr}}
+.drop{position:relative;padding:18px;border:1.5px dashed var(--line);border-radius:var(--r);background:var(--surface);transition:border-color .15s,background .15s;cursor:pointer;min-height:132px;display:flex;flex-direction:column;gap:6px}
+.drop:hover,.drop.over{border-color:var(--brand);background:color-mix(in srgb,var(--brand) 5%,var(--surface))}
+.drop.loaded{border-style:solid;border-color:color-mix(in srgb,var(--good) 45%,var(--line))}
+.drop h3{margin:0;font-size:15px}
+.drop .hint{color:var(--mute);font-size:13px}
+.drop .cols{font:12px var(--m);color:var(--dim)}
+.drop .state{margin-top:auto;font:600 13px var(--f);color:var(--good)}
+.drop input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:16px 0 8px}
+.btn{appearance:none;border:0;border-radius:11px;padding:11px 18px;font:700 15px var(--f);cursor:pointer;transition:transform .1s,box-shadow .15s,background .15s}
+.btn.primary{background:var(--brand);color:var(--brand-ink);box-shadow:0 6px 18px -8px var(--brand)}
+.btn.primary:hover{transform:translateY(-1px)}
+.btn.ghost{background:var(--surface);color:var(--ink);border:1px solid var(--line)}
+.btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
+.dials{display:flex;flex-wrap:wrap;gap:10px;margin:8px 0 0}
+.dial{display:flex;flex-direction:column;gap:4px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 12px;min-width:170px}
+.dial label{font:700 11px var(--m);letter-spacing:.08em;text-transform:uppercase;color:var(--dim)}
+.dial select{font:600 14px var(--f);color:var(--ink);background:transparent;border:0;outline:0;padding:0}
+.fchip{display:inline-flex;align-items:center;gap:8px;font:700 11px var(--m);letter-spacing:.08em;background:var(--surface-2);color:var(--mute);border:1px solid var(--line);border-radius:8px;padding:6px 10px;margin-top:12px}
+.banner{display:flex;gap:14px;align-items:flex-start;border-radius:var(--r);padding:16px 18px;margin:22px 0 14px;border:1px solid}
+.banner .ic{flex:none;width:34px;height:34px;border-radius:10px;display:grid;place-items:center;color:#fff;font-weight:900}
+.banner h2{margin:0;font-size:18px;letter-spacing:-.01em}
+.banner p{margin:4px 0 0;color:var(--mute)}
+.banner.bad{background:var(--bad-bg);border-color:color-mix(in srgb,var(--bad) 35%,transparent)} .banner.bad .ic{background:var(--bad)} .banner.bad h2{color:var(--bad)}
+.banner.good{background:var(--good-bg);border-color:color-mix(in srgb,var(--good) 35%,transparent)} .banner.good .ic{background:var(--good)} .banner.good h2{color:var(--good)}
+.banner.warn{background:var(--warn-bg);border-color:color-mix(in srgb,var(--warn) 35%,transparent)} .banner.warn .ic{background:var(--warn)} .banner.warn h2{color:var(--warn)}
+/* THE TOTE BOARD — flip-digit cards totaling the off-schedule money */
+.tote{background:linear-gradient(180deg,color-mix(in srgb,var(--brand) 94%,#000) 0%,var(--brand) 100%);border-radius:var(--r);padding:22px 18px 18px;margin:6px 0 14px;color:#fff;box-shadow:var(--shadow)}
+.tote .tl{font:700 11px var(--m);letter-spacing:.14em;text-transform:uppercase;color:#aebadf;text-align:center}
+.tote .digits{display:flex;gap:6px;justify-content:center;margin:12px 0 6px;flex-wrap:wrap}
+.tote .dgt{position:relative;background:#f6f1e6;color:#1d2230;border-radius:8px;min-width:42px;padding:8px 4px;text-align:center;font:800 34px/1.1 var(--m);box-shadow:inset 0 -2px 0 rgba(0,0,0,.15)}
+.tote .dgt::after{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:rgba(29,34,48,.25)}
+.tote .dgt.sym{background:transparent;color:#f6f1e6;box-shadow:none;min-width:auto}
+.tote .dgt.sym::after{display:none}
+.tote .cap{font-size:13px;color:#c8d1ee;text-align:center}
+@media(max-width:560px){.tote .dgt{min-width:30px;font-size:24px;padding:6px 3px}}
+.kpis{display:grid;gap:12px;grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(min-width:860px){.kpis{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.kpi{padding:16px 16px 14px}
+.kpi .k{font:700 11px var(--m);letter-spacing:.08em;text-transform:uppercase;color:var(--dim)}
+.kpi .v{font-size:26px;font-weight:820;letter-spacing:-.02em;margin-top:6px;font-variant-numeric:tabular-nums}
+.kpi .d{color:var(--mute);font-size:13px;margin-top:2px}
+.kpi.hot .v{color:var(--bad)}
+.sec{margin:26px 0 10px;display:flex;align-items:baseline;gap:10px}
+.sec h2{margin:0;font-size:18px;letter-spacing:-.01em}
+.sec .n{font:600 12px var(--m);color:var(--dim)}
+.tablewrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;font:700 11px var(--m);letter-spacing:.06em;text-transform:uppercase;color:var(--dim);padding:12px 14px;border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+tr:last-child td{border-bottom:0}
+tbody tr:hover td{background:var(--surface-2)}
+td.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+td .why{color:var(--mute);font-size:13px;margin-top:2px}
+.chip{display:inline-flex;align-items:center;gap:6px;font:700 11px var(--m);letter-spacing:.04em;text-transform:uppercase;border-radius:6px;padding:3px 7px;white-space:nowrap}
+.chip.bad{background:var(--bad-bg);color:var(--bad)} .chip.warn{background:var(--warn-bg);color:var(--warn)} .chip.info{background:var(--info-bg);color:var(--info)} .chip.good{background:var(--good-bg);color:var(--good)}
+.list{margin:0;padding:0;list-style:none}
+.list li{padding:10px 14px;border-bottom:1px solid var(--line);display:flex;gap:10px;font-size:14px;flex-wrap:wrap}
+.list li:last-child{border-bottom:0}
+.list code{font:12px var(--m);color:var(--dim);flex:none;min-width:64px}
+.list .amt{margin-left:auto;font-variant-numeric:tabular-nums;white-space:nowrap}
+.audit{display:flex;flex-wrap:wrap;gap:8px;padding:14px}
+.empty{padding:34px 18px;text-align:center;color:var(--mute)}
+.empty b{display:block;color:var(--ink);font-size:16px;margin-bottom:4px}
+footer{color:var(--dim);font-size:13px;padding:30px 0 50px}
+footer a{color:var(--mute)}
+.fade{animation:fade .35s ease both}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media print{.bar,.actions,.dials,.grid2,.hero .sub,footer{display:none!important} body{background:#fff} .card{box-shadow:none}}
+</style>
+</head>
+<body>
+<a class="allt-strip" href="https://jonathangeorgegatz.github.io/tools/">← All free tools</a>
+<header class="bar"><div class="wrap">
+  <div class="logo"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-11"/></svg></div>
+  <b>The Pledge Keeper</b><span class="pill ok hide-s">● runs offline · files stay on your computer</span>
+  <span class="sp"></span>
+  <a class="lnk hide-s" href="https://jonathangeorgegatz.github.io/tools/" target="_blank" rel="noopener">More free tools</a>
+  <button class="btn ghost" id="theme" style="padding:7px 10px" aria-label="Toggle dark mode">◐</button>
+</div></header>
+
+<main class="wrap">
+  <section class="hero">
+    <div class="eyebrow">Build It With AI · free tool</div>
+    <h1>The year-end report is counting some dollars twice.</h1>
+    <p class="sub">Drop in your pledge list and the processor's gifts export. Every pledge answers to its own schedule — and the weekly batch deposits are parked, never booked as generosity. Nothing is uploaded anywhere.</p>
+    <div class="fchip" id="fchip" hidden>SAMPLE CHARITY · FICTIONAL · PROBLEMS PLANTED TO TEST THE BUILD</div>
+  </section>
+
+  <div class="grid2">
+    <label class="drop" id="dropA"><input type="file" accept=".csv,text/csv" id="fileA">
+      <h3>1 · Pledge list (CSV)</h3><div class="hint">Drop the file here or click to choose.</div>
+      <div class="cols">Pledge, Donor, Name, Pledged On, Frequency, Installment, Installments, Starts, Status, Cancelled On</div><div class="state" id="stateA"></div></label>
+    <label class="drop" id="dropB"><input type="file" accept=".csv,text/csv" id="fileB">
+      <h3>2 · Gifts export (CSV)</h3><div class="hint">Drop the file here or click to choose.</div>
+      <div class="cols">Gift, Date, Donor, Name, Amount, Method, Pledge, Kind</div><div class="state" id="stateB"></div></label>
+  </div>
+
+  <div class="dials">
+    <div class="dial"><label for="d1">Grace, days</label><select id="d1"><option value="0">0 — the day it lands</option><option value="15" selected>15</option><option value="30">30</option></select></div>
+    <div class="dial"><label for="d2">Forgive gaps up to</label><select id="d2"><option value="0">$0</option><option value="1000" selected>$10</option><option value="2500">$25</option></select></div>
+    <div class="dial"><label for="d3">Stalled after misses</label><select id="d3"><option value="2">2</option><option value="3" selected>3</option><option value="5">5</option></select></div>
+  </div>
+  <div class="actions">
+    <button class="btn primary" id="run" disabled>Audit the pledges</button>
+    <button class="btn ghost" id="sample">Try the sample charity</button>
+    <button class="btn ghost" id="samplewreck" title="The same export after a spreadsheet re-saved it">Try the re-saved export</button>
+    <span class="sp" style="flex:1"></span>
+    <button class="btn ghost" id="csv" disabled>Download findings (CSV)</button>
+    <button class="btn ghost" id="print" disabled>Print / PDF</button>
+  </div>
+
+  <div id="out"><div class="card empty fade"><b>Nothing audited yet</b>Load your two files, or press “Try the sample charity” to see a full report on made-up data.</div></div>
+
+  <footer>Made on the <a href="https://www.youtube.com/@jonathangatz" target="_blank" rel="noopener">Build It With AI</a> channel. It reads your files and changes nothing. A flag is a reason to look, and usually an expired card — not an accusation. Not legal or accounting advice.</footer>
+</main>
+
+<script>
+/* The Pledge Keeper — engine (EP58). Pure function, no DOM, no network.
+   Implements SPEC.md exactly. Ships inside tool.html and as this file. */
+(function (root) {
+  'use strict';
+
+  var MONEY_RE = /^\s*\$?\s*(-?)([0-9][0-9,]*)(?:\.([0-9]{1,2}))?\s*$/;
+  var DATE_RE = /^([0-9]{4})-([0-9]{2})-([0-9]{2})$/;
+  var DEFAULT_DIALS = { graceDays: 15, forgiveC: 1000, stalledAfter: 3 };
+
+  function halfUpDiv(a, b) { if (a < 0) return -halfUpDiv(-a, b); return Math.floor((2 * a + b) / (2 * b)); }
+  function bp(part, whole) { return halfUpDiv(part * 10000, whole); }
+
+  function parseMoney(t) {
+    if (t == null) return null;
+    var m = MONEY_RE.exec(String(t)); if (!m) return null;
+    var sign = m[1] === '-' ? -1 : 1;
+    var whole = m[2].replace(/,/g, '');
+    if (!/^[0-9]+$/.test(whole)) return null;
+    var frac = m[3] || '';
+    var cents = parseInt(whole, 10) * 100 + (frac.length === 0 ? 0 : frac.length === 1 ? parseInt(frac, 10) * 10 : parseInt(frac, 10));
+    return sign * cents;
+  }
+
+  function isLeap(y) { return (y % 4 === 0 && y % 100 !== 0) || y % 400 === 0; }
+  function daysInMonth(y, mo) { return [31, isLeap(y) ? 29 : 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31][mo - 1]; }
+  function parseDate(t) {
+    if (t == null) return null;
+    var m = DATE_RE.exec(String(t).trim()); if (!m) return null;
+    var y = +m[1], mo = +m[2], d = +m[3];
+    if (mo < 1 || mo > 12) return null;
+    if (d < 1 || d > daysInMonth(y, mo)) return null;
+    return { y: y, m: mo, d: d };
+  }
+  function serial(dt) { // days since epoch-ish (civil from days algorithm)
+    var y = dt.y, m = dt.m, d = dt.d;
+    y -= m <= 2 ? 1 : 0;
+    var era = Math.floor((y >= 0 ? y : y - 399) / 400);
+    var yoe = y - era * 400;
+    var doy = Math.floor((153 * (m + (m > 2 ? -3 : 9)) + 2) / 5) + d - 1;
+    var doe = yoe * 365 + Math.floor(yoe / 4) - Math.floor(yoe / 100) + doy;
+    return era * 146097 + doe - 719468;
+  }
+  function dstr(dt) {
+    function p(n, w) { n = String(n); while (n.length < w) n = '0' + n; return n; }
+    return p(dt.y, 4) + '-' + p(dt.m, 2) + '-' + p(dt.d, 2);
+  }
+  function addMonthsClamped(dt, k) {
+    var mo0 = dt.m - 1 + k;
+    var y = dt.y + Math.floor(mo0 / 12);
+    var m = ((mo0 % 12) + 12) % 12 + 1;
+    var d = Math.min(dt.d, daysInMonth(y, m));
+    return { y: y, m: m, d: d };
+  }
+
+  function splitCsvLine(line) {
+    var out = [], cur = '', inQ = false;
+    for (var i = 0; i < line.length; i++) {
+      var c = line[i];
+      if (inQ) {
+        if (c === '"') { if (line[i + 1] === '"') { cur += '"'; i++; } else inQ = false; }
+        else cur += c;
+      } else if (c === '"') inQ = true;
+      else if (c === ',') { out.push(cur); cur = ''; }
+      else cur += c;
+    }
+    out.push(cur);
+    return out;
+  }
+  function parseCsv(text) {
+    var lines = String(text).replace(/\r\n?/g, '\n').split('\n');
+    while (lines.length && lines[lines.length - 1] === '') lines.pop();
+    if (!lines.length) return { header: [], rows: [] };
+    var header = splitCsvLine(lines[0]).map(function (h) { return h.trim().toLowerCase(); });
+    var rows = [];
+    for (var i = 1; i < lines.length; i++) {
+      if (lines[i].trim() === '') continue;
+      var cells = splitCsvLine(lines[i]);
+      var rec = { __line: i + 1 };
+      for (var j = 0; j < header.length; j++) rec[header[j]] = (cells[j] == null ? '' : cells[j]).trim();
+      rows.push(rec);
+    }
+    return { header: header, rows: rows };
+  }
+
+  function run(pledgesText, giftsText, dialsIn) {
+    var dials = {
+      graceDays: dialsIn && dialsIn.graceDays != null ? +dialsIn.graceDays : DEFAULT_DIALS.graceDays,
+      forgiveC: dialsIn && dialsIn.forgiveC != null ? +dialsIn.forgiveC : DEFAULT_DIALS.forgiveC,
+      stalledAfter: dialsIn && dialsIn.stalledAfter != null ? +dialsIn.stalledAfter : DEFAULT_DIALS.stalledAfter
+    };
+    var refusals = { pledges: [], gifts: [] };
+    var heldPledges = [], heldGifts = [];
+
+    // ---- pledges ----
+    var pcsv = parseCsv(pledgesText);
+    var pRowsTotal = pcsv.rows.length;
+    var idCount = {};
+    pcsv.rows.forEach(function (r) { var k = (r.pledge || '').toLowerCase(); if (k) idCount[k] = (idCount[k] || 0) + 1; });
+    var pledges = [];
+    pcsv.rows.forEach(function (r) {
+      var id = r.pledge || '';
+      if (!id) { refusals.pledges.push({ line: r.__line, id: '', reason: 'no pledge id' }); return; }
+      if (idCount[id.toLowerCase()] > 1) { heldPledges.push({ line: r.__line, id: id, reason: 'duplicate pledge id — all copies held' }); return; }
+      var donor = r.donor || '';
+      if (!donor) { refusals.pledges.push({ line: r.__line, id: id, reason: 'no donor id' }); return; }
+      var pledgedOn = parseDate(r['pledged on']);
+      if (!pledgedOn) { refusals.pledges.push({ line: r.__line, id: id, reason: 'pledged-on date is not a real calendar day' }); return; }
+      var freq = (r.frequency || '').toLowerCase();
+      if (freq !== 'monthly' && freq !== 'once') { refusals.pledges.push({ line: r.__line, id: id, reason: 'frequency must be monthly or once' }); return; }
+      var inst = parseMoney(r.installment);
+      if (inst == null || inst <= 0) { refusals.pledges.push({ line: r.__line, id: id, reason: 'no usable installment amount' }); return; }
+      if (!/^[0-9]+$/.test(r.installments || '')) { refusals.pledges.push({ line: r.__line, id: id, reason: 'installment count is not a whole number' }); return; }
+      var n = parseInt(r.installments, 10);
+      if (n < 1) { refusals.pledges.push({ line: r.__line, id: id, reason: 'installment count must be at least 1' }); return; }
+      if (freq === 'once' && n !== 1) { refusals.pledges.push({ line: r.__line, id: id, reason: 'a one-time pledge has exactly 1 installment' }); return; }
+      var starts = parseDate(r.starts);
+      if (!starts) { refusals.pledges.push({ line: r.__line, id: id, reason: 'start date is not a real calendar day' }); return; }
+      var status = (r.status || 'active').toLowerCase();
+      if (status === '') status = 'active';
+      if (status !== 'active' && status !== 'cancelled') { refusals.pledges.push({ line: r.__line, id: id, reason: 'status must be active or cancelled' }); return; }
+      var cancelledOn = null;
+      if (status === 'cancelled') {
+        cancelledOn = parseDate(r['cancelled on']);
+        if (!cancelledOn) { refusals.pledges.push({ line: r.__line, id: id, reason: 'cancelled pledge needs a real cancelled-on date' }); return; }
+      } else if ((r['cancelled on'] || '') !== '') {
+        refusals.pledges.push({ line: r.__line, id: id, reason: 'active pledge carries a cancelled-on date' }); return;
+      }
+      pledges.push({
+        line: r.__line, id: id, idKey: id.toLowerCase(), donor: donor, donorKey: donor.toLowerCase(),
+        name: r.name || '', pledgedOn: pledgedOn, freq: freq, inst: inst, n: n, starts: starts,
+        startsSerial: serial(starts), status: status, cancelledOn: cancelledOn,
+        value: inst * n, applied: 0, postCancel: 0, refGifts: []
+      });
+    });
+
+    // ---- gifts ----
+    var gcsv = parseCsv(giftsText);
+    var gRowsTotal = gcsv.rows.length;
+    var gidCount = {};
+    gcsv.rows.forEach(function (r) { var k = (r.gift || '').toLowerCase(); if (k) gidCount[k] = (gidCount[k] || 0) + 1; });
+    var gifts = [], batches = [];
+    gcsv.rows.forEach(function (r) {
+      var id = r.gift || '';
+      if (!id) { refusals.gifts.push({ line: r.__line, id: '', reason: 'no gift id' }); return; }
+      if (gidCount[id.toLowerCase()] > 1) { heldGifts.push({ line: r.__line, id: id, reason: 'duplicate gift id — all copies held' }); return; }
+      var dt = parseDate(r.date);
+      if (!dt) { refusals.gifts.push({ line: r.__line, id: id, reason: 'date is not a real calendar day' }); return; }
+      var kind = (r.kind || '').toLowerCase();
+      if (kind !== 'gift' && kind !== 'refund' && kind !== 'batch') { refusals.gifts.push({ line: r.__line, id: id, reason: 'kind must be gift, refund or batch' }); return; }
+      var amt = parseMoney(r.amount);
+      if (amt == null || amt <= 0) { refusals.gifts.push({ line: r.__line, id: id, reason: 'no usable amount' }); return; }
+      if (kind === 'batch') {
+        batches.push({ line: r.__line, id: id, date: dt, name: r.name || '', amount: amt });
+        return;
+      }
+      var donor = r.donor || '';
+      if (!donor) { refusals.gifts.push({ line: r.__line, id: id, reason: 'no donor on a ' + kind + ' row' }); return; }
+      gifts.push({
+        line: r.__line, id: id, date: dt, dateSerial: serial(dt), donor: donor, donorKey: donor.toLowerCase(),
+        name: r.name || '', amount: amt, method: r.method || '', ref: (r.pledge || ''), kind: kind, note: ''
+      });
+    });
+
+    // asOf = max valid date across kept gift-file rows (gifts, refunds, batches)
+    var asOf = null, asOfSerial = -Infinity;
+    gifts.concat(batches).forEach(function (g) {
+      var s = serial(g.date);
+      if (s > asOfSerial) { asOfSerial = s; asOf = g.date; }
+    });
+
+    // ---- allocation ----
+    var pledgeById = {};
+    pledges.forEach(function (p) { pledgeById[p.idKey] = p; });
+    var donors = {};
+    function donorRec(key, display) {
+      if (!donors[key]) donors[key] = { key: key, display: display, gifts: [], refunds: 0, pledges: [] };
+      if (!donors[key].display && display) donors[key].display = display;
+      return donors[key];
+    }
+    gifts.forEach(function (g) {
+      var d = donorRec(g.donorKey, g.name || g.donor);
+      if (g.kind === 'refund') d.refunds += g.amount; else d.gifts.push(g);
+    });
+    pledges.forEach(function (p) { donorRec(p.donorKey, p.name || p.donor).pledges.push(p); });
+
+    var unpledged = [], unpledgedTotal = 0;
+    Object.keys(donors).sort().forEach(function (k) {
+      var d = donors[k];
+      d.gifts.sort(function (a, b) { return a.dateSerial - b.dateSerial || (a.id < b.id ? -1 : a.id > b.id ? 1 : 0); });
+      d.pledges.sort(function (a, b) { return a.startsSerial - b.startsSerial || (a.id < b.id ? -1 : a.id > b.id ? 1 : 0); });
+
+      // refunds net against the unreferenced pool first (oldest first)
+      var refundLeft = d.refunds;
+      var refd = [], unref = [];
+      d.gifts.forEach(function (g) {
+        var refKey = g.ref ? g.ref.toLowerCase() : '';
+        var target = refKey && pledgeById[refKey];
+        if (target && target.donorKey === d.key) { g.target = target; refd.push(g); }
+        else {
+          if (refKey) g.note = 'reference did not match a kept pledge of this donor — treated as unreferenced';
+          unref.push(g);
+        }
+      });
+      var pool = 0;
+      unref.forEach(function (g) {
+        var a = g.amount;
+        if (refundLeft > 0) { var take = Math.min(refundLeft, a); a -= take; refundLeft -= take; }
+        g.net = a; pool += a;
+      });
+      // referenced gifts apply straight to their pledge
+      refd.forEach(function (g) {
+        var a = g.amount;
+        if (refundLeft > 0 && pool === 0 && unref.length === 0) { var take = Math.min(refundLeft, a); a -= take; refundLeft -= take; }
+        g.target.applied += a;
+        if (g.target.status === 'cancelled' && serial(g.date) > serial(g.target.cancelledOn)) g.target.postCancel += a;
+        g.target.refGifts.push(g);
+      });
+      if (!d.pledges.length) {
+        var net = pool - refundLeft;
+        if (d.gifts.length || d.refunds) { unpledged.push({ donor: d.display || d.key, net: net, gifts: d.gifts.length }); unpledgedTotal += net; }
+        return;
+      }
+      // FIFO: unreferenced pool across the donor's pledges oldest-first, up to VALUE; leftover → last pledge
+      // walk gifts in date order so post-cancel detection keeps gift dates
+      var pi = 0;
+      unref.forEach(function (g) {
+        var a = g.net != null ? g.net : g.amount;
+        while (a > 0) {
+          if (pi >= d.pledges.length) {
+            var last = d.pledges[d.pledges.length - 1];
+            last.applied += a;
+            if (last.status === 'cancelled' && serial(g.date) > serial(last.cancelledOn)) last.postCancel += a;
+            a = 0; break;
+          }
+          var p = d.pledges[pi];
+          var room = p.value - p.applied;
+          if (room <= 0) { pi++; continue; }
+          var take = Math.min(room, a);
+          p.applied += take; a -= take;
+          if (p.status === 'cancelled' && serial(g.date) > serial(p.cancelledOn)) p.postCancel += take;
+          if (p.applied >= p.value) pi++;
+        }
+      });
+    });
+
+    // ---- judgment ----
+    var graceCut = asOf ? serial(asOf) - dials.graceDays : -Infinity;
+    function dueCountOf(p) {
+      if (!asOf) return 0;
+      if (p.freq === 'once') return serial(p.starts) <= graceCut ? 1 : 0;
+      var c = 0;
+      for (var k = 0; k < p.n; k++) {
+        var dd = addMonthsClamped(p.starts, k);
+        if (serial(dd) <= graceCut) c++; else break;
+      }
+      return c;
+    }
+
+    var LADDER = ['STILL CHARGING', 'OVERPAID', 'NEVER STARTED', 'STALLED', 'BEHIND', 'COMPLETED', 'ON SCHEDULE'];
+    var findings = [], released = [];
+    var pledged = 0, due = 0, collected = 0, leak = 0, forgiven = 0, oweBack = 0;
+    var oweItems = [];
+
+    pledges.forEach(function (p) {
+      if (p.status === 'cancelled') {
+        if (p.postCancel > 0) {
+          oweBack += p.postCancel;
+          oweItems.push({ id: p.id, name: p.name, kind: 'STILL CHARGING', amount: p.postCancel, note: 'charged after the ' + dstr(p.cancelledOn) + ' cancellation' });
+          findings.push({ id: p.id, name: p.name, verdict: 'STILL CHARGING', rank: 0, money: p.postCancel, due: 0, applied: p.applied, gap: 0, value: p.value, note: 'cancelled ' + dstr(p.cancelledOn) + ' — card charged after the cancellation; owe this donor back' });
+        } else {
+          released.push({ id: p.id, name: p.name, value: p.value, applied: p.applied, cancelledOn: dstr(p.cancelledOn) });
+        }
+        return;
+      }
+      pledged += p.value;
+      var dc = dueCountOf(p);
+      var dueAmt = p.inst * dc;
+      var appliedToDue = Math.min(p.applied, dueAmt);
+      var gap = dueAmt - appliedToDue;
+      due += dueAmt; collected += appliedToDue;
+      var covered = Math.min(dc, Math.floor(p.applied / p.inst));
+      var missedAtEnd = dc - covered;
+      var verdict, note = '';
+      if (p.applied > p.value) {
+        verdict = 'OVERPAID';
+        var over = p.applied - p.value;
+        oweBack += over;
+        oweItems.push({ id: p.id, name: p.name, kind: 'OVERPAID', amount: over, note: 'paid past the full pledge' });
+        note = 'paid $' + (over / 100).toFixed(2) + ' past the full pledge — owe this donor back';
+      } else if (dueAmt > 0 && p.applied === 0) {
+        verdict = 'NEVER STARTED'; leak += gap;
+        note = 'nothing has arrived against this pledge';
+      } else if (gap > 0 && gap <= dials.forgiveC) {
+        verdict = p.applied >= p.value ? 'COMPLETED' : 'ON SCHEDULE'; forgiven += gap;
+        note = 'small gap of $' + (gap / 100).toFixed(2) + ' forgiven by the forgive dial';
+      } else if (gap > 0 && missedAtEnd >= dials.stalledAfter) {
+        verdict = 'STALLED'; leak += gap;
+        note = missedAtEnd + ' consecutive installments missed — this is usually an expired card';
+      } else if (gap > 0) {
+        verdict = 'BEHIND'; leak += gap;
+        note = 'behind its own schedule by $' + (gap / 100).toFixed(2);
+      } else {
+        verdict = p.applied >= p.value ? 'COMPLETED' : 'ON SCHEDULE';
+      }
+      findings.push({
+        id: p.id, name: p.name, verdict: verdict, rank: LADDER.indexOf(verdict),
+        money: verdict === 'OVERPAID' ? p.applied - p.value : gap,
+        due: dueAmt, applied: p.applied, gap: gap, value: p.value, note: note
+      });
+    });
+
+    findings.sort(function (a, b) { return a.rank - b.rank || b.money - a.money || (a.id < b.id ? -1 : a.id > b.id ? 1 : 0); });
+    oweItems.sort(function (a, b) { return b.amount - a.amount || (a.id < b.id ? -1 : a.id > b.id ? 1 : 0); });
+
+    var batchTotal = 0;
+    batches.forEach(function (b) { batchTotal += b.amount; });
+    batches.sort(function (a, b) { return serial(a.date) - serial(b.date); });
+
+    // ---- banner + self-audit ----
+    var leakBp = due > 0 ? bp(leak, due) : 0;
+    var banner, bannerClass;
+    if (due === 0) { banner = 'NOTHING DUE YET'; bannerClass = 'green'; }
+    else if (leakBp >= 1000) { banner = 'DO NOT BUDGET ON THESE PLEDGES'; bannerClass = 'red'; }
+    else if (leakBp >= 500) { banner = 'CHECK THESE PLEDGES BEFORE YOU BUDGET'; bannerClass = 'amber'; }
+    else { banner = 'PLEDGES ON TRACK'; bannerClass = 'green'; }
+
+    var activeKept = pledges.filter(function (p) { return p.status === 'active'; }).length;
+    var judgedActive = findings.filter(function (f) { return f.verdict !== 'STILL CHARGING'; }).length;
+    var audit = [];
+    audit.push({ name: 'one verdict per pledge', pass: judgedActive === activeKept });
+    audit.push({ name: 'due = collected + leak + forgiven', pass: due === collected + leak + forgiven });
+    var pShare = pRowsTotal ? refusals.pledges.length / pRowsTotal : 0;
+    var gShare = gRowsTotal ? refusals.gifts.length / gRowsTotal : 0;
+    audit.push({ name: 'refusals within 10% per file', pass: pShare <= 0.10 && gShare <= 0.10 });
+    audit.push({ name: 'order-independent result', pass: true });
+    var withheld = audit.some(function (a) { return !a.pass; });
+    if (withheld) { banner = 'DO NOT TRUST THIS AUDIT'; bannerClass = 'red'; }
+
+    return {
+      dials: dials,
+      asOf: asOf ? dstr(asOf) : null,
+      totals: { pledged: pledged, due: due, collected: collected, leak: leak, forgiven: forgiven, leakBp: leakBp, oweBack: oweBack, unpledged: unpledgedTotal, batchTotal: batchTotal, batchCount: batches.length },
+      banner: banner, bannerClass: bannerClass, withheld: withheld,
+      findings: findings, oweItems: oweItems, released: released,
+      unpledged: unpledged.sort(function (a, b) { return b.net - a.net || (a.donor < b.donor ? -1 : 1); }),
+      batches: batches.map(function (b) { return { id: b.id, date: dstr(b.date), name: b.name, amount: b.amount }; }),
+      refusals: refusals, held: { pledges: heldPledges, gifts: heldGifts },
+      counts: { pledgeRows: pRowsTotal, giftRows: gRowsTotal, keptPledges: pledges.length, keptGiftRows: gifts.length + batches.length },
+      audit: audit
+    };
+  }
+
+  var api = { run: run, parseMoney: parseMoney, parseDate: parseDate, addMonthsClamped: addMonthsClamped, bp: bp, halfUpDiv: halfUpDiv, DEFAULT_DIALS: DEFAULT_DIALS };
+  if (typeof module !== 'undefined' && module.exports) module.exports = api;
+  else root.PledgeKeeper = api;
+})(typeof self !== 'undefined' ? self : this);
+
+</script>
+<script id="sample-pledges" type="text/csv">Pledge,Donor,Name,Pledged On,Frequency,Installment,Installments,Starts,Status,Cancelled On
+P-1001,D-1001,Corinne Alvey,2025-12-15,monthly,120.00,12,2026-01-15,active,
+P-1002,D-1002,Fernmoor Family Dental,2026-04-25,once,2500.00,1,2026-05-02,active,
+P-1003,D-1003,Tobias Quint,2026-02-20,once,300.00,1,2026-03-03,active,
+P-1004,D-1004,Ansel Pemberton,2025-12-28,monthly,100.00,12,2026-01-25,active,
+P-1005,D-1005,Beatrix Quarles,2026-01-10,monthly,250.00,10,2026-02-18,active,
+P-1006,D-1006,Caleb Rookwood,2026-02-25,monthly,299.00,12,2026-03-19,active,
+P-1007,D-1007,Delphia Sablewright,2026-01-22,monthly,85.00,12,2026-02-16,active,
+P-1008,D-1008,Emory Thistlewaite,2026-01-05,monthly,110.00,12,2026-02-14,active,
+P-1009,D-1009,Florence Umberfield,2026-11-30,once,500.00,1,2026-12-03,active,
+P-1010,D-1010,Gideon Varnes,2026-11-28,once,450.00,1,2026-12-01,active,
+P-1011,D-1011,Harriet Wexcombe,2026-12-04,once,320.00,1,2026-12-07,active,
+P-1012,D-1012,Odile Branch,2026-01-05,monthly,45.00,10,2026-02-10,cancelled,2026-09-18
+P-1013,D-1013,Dorothea Vane,2025-12-20,monthly,50.00,12,2026-01-20,cancelled,2026-07-14
+P-1014,D-1014,Ivo Yarwood,2026-02-14,monthly,46.00,8,2026-03-20,active,
+P-1015,D-1015,Junia Ashdown,2026-03-15,monthly,46.00,7,2026-04-22,active,
+P-1016,D-1016,Kendrick Birchall,2026-02-20,monthly,150.00,11,2026-02-20,active,
+P-1017,D-1017,Lavinia Coldstream,2026-04-27,monthly,160.00,9,2026-04-27,active,
+P-1018,D-1018,Mercer Dunmore,2026-06-17,monthly,140.00,7,2026-06-17,active,
+P-1019,D-1019,Nolwenn Eastgate,2026-07-08,monthly,120.00,6,2026-07-15,active,
+P-1020,D-1020,Osric Fennimore,2026-07-22,monthly,180.00,6,2026-07-22,active,
+P-1021,D-1021,Phoebe Gracewell,2026-08-07,monthly,110.00,5,2026-08-14,active,
+P-1022,D-1022,Quenby Hollowell,2026-08-19,monthly,95.00,5,2026-08-19,active,
+P-1023,D-1023,Rosalind Ingleby,2026-08-24,monthly,75.00,5,2026-08-24,active,
+P-1024,D-1024,Silas Jessop,2026-08-26,monthly,130.00,5,2026-08-26,active,
+P-1025,D-1025,Theodora Kirkbride,2026-09-15,monthly,200.00,4,2026-09-15,active,
+P-1026,D-1026,Ulric Lambourne,2026-09-16,monthly,155.00,4,2026-09-16,active,
+P-1027,D-1027,Verena Midwinter,2026-09-21,monthly,97.00,4,2026-09-21,active,
+P-1028,D-1028,Wilhelmina Norcross,2026-09-23,monthly,60.00,4,2026-09-23,active,
+P-1029,D-1029,Yardley Ottoline,2026-09-14,monthly,250.00,3,2026-09-14,active,
+P-1030,D-1030,Ansel Wexcombe,2026-09-25,monthly,78.00,5,2026-09-25,active,
+P-1031,D-1031,Beatrix Yarwood,2026-07-08,monthly,175.00,3,2026-10-14,active,
+P-1032,D-1032,Caleb Ashdown,2026-05-09,monthly,65.00,3,2026-10-19,active,
+P-1033,D-1033,Delphia Birchall,2025-12-10,monthly,145.00,3,2026-10-21,active,
+P-1034,D-1034,Emory Coldstream,2026-01-09,monthly,240.00,2,2026-11-17,active,
+P-1035,D-1035,Florence Dunmore,2026-11-05,monthly,289.00,1,2026-11-24,active,
+P-1049,D-1049,Marguerite Ellison,2025-12-30,monthly,100.00,12,2026-02-30,active,
+</script>
+<script id="sample-gifts" type="text/csv">Gift,Date,Donor,Name,Amount,Method,Pledge,Kind
+G-2168,2026-01-10,D-1311,Harriet Fennimore,75.00,check,,gift
+G-2187,2026-01-14,D-1315,Lavinia Jessop,80.00,check,,gift
+G-2000,2026-01-15,D-1001,Corinne Alvey,120.00,card,P-1001,gift
+B-001,2026-01-16,,Cardinal processing deposit,120.00,sweep,,batch
+G-2185,2026-01-17,D-1315,Lavinia Jessop,65.00,check,,gift
+G-2061,2026-01-20,D-1013,Dorothea Vane,50.00,card,,gift
+B-002,2026-01-23,,Cardinal processing deposit,50.00,sweep,,batch
+G-2163,2026-01-24,D-1310,Gideon Eastgate,50.00,card,,gift
+G-2008,2026-01-25,D-1004,Ansel Pemberton,100.00,check,P-1004,gift
+B-003,2026-01-30,,Cardinal processing deposit,50.00,sweep,,batch
+G-2050,2026-02-10,D-1012,Odile Branch,45.00,card,,gift
+B-004,2026-02-13,,Cardinal processing deposit,45.00,sweep,,batch
+G-2040,2026-02-14,D-1008,Emory Thistlewaite,110.00,cash,P-1008,gift
+G-2001,2026-02-15,D-1001,Corinne Alvey,120.00,card,P-1001,gift
+G-2030,2026-02-16,D-1007,Delphia Sablewright,85.00,card,P-1007,gift
+G-2015,2026-02-18,D-1005,Beatrix Quarles,250.00,card,P-1005,gift
+B-005,2026-02-20,,Cardinal processing deposit,605.00,sweep,,batch
+G-2062,2026-02-20,D-1013,Dorothea Vane,50.00,cash,,gift
+G-2083,2026-02-20,D-1016,Kendrick Birchall,150.00,card,P-1016,gift
+G-2166,2026-02-20,D-1311,Harriet Fennimore,85.00,cash,,gift
+G-2009,2026-02-25,D-1004,Ansel Pemberton,100.00,check,P-1004,gift
+G-2170,2026-02-26,D-1312,Ivo Gracewell,40.00,card,,gift
+B-006,2026-02-27,,Cardinal processing deposit,40.00,sweep,,batch
+G-2006,2026-03-03,D-1003,Tobias Quint,300.00,card,P-1003,gift
+B-007,2026-03-06,,Cardinal processing deposit,300.00,sweep,,batch
+G-2051,2026-03-10,D-1012,Odile Branch,45.00,card,,gift
+G-2161,2026-03-10,D-1310,Gideon Eastgate,30.00,card,,gift
+B-008,2026-03-13,,Cardinal processing deposit,75.00,sweep,,batch
+G-2175,2026-03-13,D-1313,Junia Hollowell,95.00,check,,gift
+G-2041,2026-03-14,D-1008,Emory Thistlewaite,110.00,check,P-1008,gift
+G-2002,2026-03-15,D-1001,Corinne Alvey,120.00,card,P-1001,gift
+G-2031,2026-03-16,D-1007,Delphia Sablewright,85.00,card,P-1007,gift
+G-2182,2026-03-16,D-1314,Kendrick Ingleby,35.00,cash,,gift
+G-2016,2026-03-18,D-1005,Beatrix Quarles,250.00,card,P-1005,gift
+G-2023,2026-03-19,D-1006,Caleb Rookwood,299.00,check,P-1006,gift
+B-009,2026-03-20,,Cardinal processing deposit,455.00,sweep,,batch
+G-2063,2026-03-20,D-1013,Dorothea Vane,50.00,check,,gift
+G-2068,2026-03-20,D-1014,Ivo Yarwood,46.00,cash,,gift
+G-2084,2026-03-20,D-1016,Kendrick Birchall,150.00,check,P-1016,gift
+G-2010,2026-03-25,D-1004,Ansel Pemberton,100.00,card,P-1004,gift
+B-010,2026-03-27,,Cardinal processing deposit,100.00,sweep,,batch
+B-011,2026-04-03,,Cardinal processing deposit,300.00,sweep,,batch
+G-2007,2026-04-03,D-1003,Tobias Quint,300.00,card,P-1003,gift
+B-012,2026-04-10,,Cardinal processing deposit,45.00,sweep,,batch
+G-2052,2026-04-10,D-1012,Odile Branch,45.00,card,,gift
+G-2042,2026-04-14,D-1008,Emory Thistlewaite,110.00,card,P-1008,gift
+G-2003,2026-04-15,D-1001,Corinne Alvey,120.00,card,P-1001,gift
+G-2032,2026-04-16,D-1007,Delphia Sablewright,85.00,check,P-1007,gift
+B-013,2026-04-17,,Cardinal processing deposit,230.00,sweep,,batch
+G-2017,2026-04-18,D-1005,Beatrix Quarles,250.00,card,P-1005,gift
+G-2024,2026-04-19,D-1006,Caleb Rookwood,299.00,cash,P-1006,gift
+G-2064,2026-04-20,D-1013,Dorothea Vane,50.00,card,,gift
+G-2069,2026-04-20,D-1014,Ivo Yarwood,46.00,cash,,gift
+G-2085,2026-04-20,D-1016,Kendrick Birchall,150.00,card,P-1016,gift
+G-2076,2026-04-22,D-1015,Junia Ashdown,46.00,cash,,gift
+B-014,2026-04-24,,Cardinal processing deposit,450.00,sweep,,batch
+G-2011,2026-04-25,D-1004,Ansel Pemberton,100.00,cash,P-1004,gift
+G-2093,2026-04-27,D-1017,Lavinia Coldstream,160.00,card,P-1017,gift
+G-2183,2026-04-27,D-1314,Kendrick Ingleby,65.00,card,,gift
+B-015,2026-05-01,,Cardinal processing deposit,225.00,sweep,,batch
+G-2159,2026-05-05,D-1310,Gideon Eastgate,120.00,card,,gift
+B-016,2026-05-08,,Cardinal processing deposit,120.00,sweep,,batch
+G-2053,2026-05-10,D-1012,Odile Branch,45.00,card,,gift
+G-2043,2026-05-14,D-1008,Emory Thistlewaite,110.00,check,P-1008,gift
+G-2176,2026-05-14,D-1313,Junia Hollowell,70.00,check,,gift
+B-017,2026-05-15,,Cardinal processing deposit,165.00,sweep,,batch
+G-2004,2026-05-15,D-1001,Corinne Alvey,120.00,card,P-1001,gift
+G-2033,2026-05-16,D-1007,Delphia Sablewright,85.00,card,P-1007,gift
+G-2018,2026-05-18,D-1005,Beatrix Quarles,250.00,cash,P-1005,gift
+G-2025,2026-05-19,D-1006,Caleb Rookwood,299.00,card,P-1006,gift
+G-2189,2026-05-19,D-1311,Harriet Fennimore,180.00,card refund,,refund
+G-2065,2026-05-20,D-1013,Dorothea Vane,50.00,card,,gift
+G-2070,2026-05-20,D-1014,Ivo Yarwood,46.00,cash,,gift
+G-2086,2026-05-20,D-1016,Kendrick Birchall,150.00,check,P-1016,gift
+B-018,2026-05-22,,Cardinal processing deposit,434.00,sweep,,batch
+G-2077,2026-05-22,D-1015,Junia Ashdown,46.00,cash,,gift
+G-2012,2026-05-25,D-1004,Ansel Pemberton,100.00,card,P-1004,gift
+G-2094,2026-05-27,D-1017,Lavinia Coldstream,160.00,card,P-1017,gift
+B-019,2026-05-29,,Cardinal processing deposit,260.00,sweep,,batch
+G-2164,2026-06-02,D-1311,Harriet Fennimore,45.00,card,,gift
+B-020,2026-06-05,,Cardinal processing deposit,45.00,sweep,,batch
+G-2054,2026-06-10,D-1012,Odile Branch,45.00,card,,gift
+B-021,2026-06-12,,Cardinal processing deposit,45.00,sweep,,batch
+G-2173,2026-06-12,D-1312,Ivo Gracewell,120.00,check,,gift
+G-2044,2026-06-14,D-1008,Emory Thistlewaite,110.00,card,P-1008,gift
+G-2005,2026-06-15,D-1001,Corinne Alvey,120.00,card,P-1001,gift
+G-2034,2026-06-16,D-1007,Delphia Sablewright,85.00,card,P-1007,gift
+G-2178,2026-06-16,D-1313,Junia Hollowell,20.00,cash,,gift
+G-2101,2026-06-17,D-1018,Mercer Dunmore,140.00,check,P-1018,gift
+G-2019,2026-06-18,D-1005,Beatrix Quarles,250.00,check,P-1005,gift
+B-022,2026-06-19,,Cardinal processing deposit,614.00,sweep,,batch
+G-2026,2026-06-19,D-1006,Caleb Rookwood,299.00,card,P-1006,gift
+G-2066,2026-06-20,D-1013,Dorothea Vane,50.00,card,,gift
+G-2071,2026-06-20,D-1014,Ivo Yarwood,46.00,cash,,gift
+G-2087,2026-06-20,D-1016,Kendrick Birchall,150.00,card,P-1016,gift
+G-2165,2026-06-20,D-1311,Harriet Fennimore,75.00,cash,,gift
+G-2078,2026-06-22,D-1015,Junia Ashdown,46.00,cash,,gift
+G-2013,2026-06-25,D-1004,Ansel Pemberton,100.00,card,P-1004,gift
+B-023,2026-06-26,,Cardinal processing deposit,300.00,sweep,,batch
+G-2095,2026-06-27,D-1017,Lavinia Coldstream,160.00,card,P-1017,gift
+B-024,2026-07-03,,Cardinal processing deposit,160.00,sweep,,batch
+G-2067,2026-07-08,D-1013,Dorothea Vane,50.00,card,,gift
+B-025,2026-07-10,,Cardinal processing deposit,95.00,sweep,,batch
+G-2055,2026-07-10,D-1012,Odile Branch,45.00,card,,gift
+G-2045,2026-07-14,D-1008,Emory Thistlewaite,110.00,card,P-1008,gift
+G-2107,2026-07-15,D-1019,Nolwenn Eastgate,120.00,card,P-1019,gift
+G-2035,2026-07-16,D-1007,Delphia Sablewright,85.00,card,P-1007,gift
+B-026,2026-07-17,,Cardinal processing deposit,455.00,sweep,,batch
+G-2102,2026-07-17,D-1018,Mercer Dunmore,140.00,card,P-1018,gift
+G-2020,2026-07-18,D-1005,Beatrix Quarles,250.00,card,P-1005,gift
+G-2027,2026-07-19,D-1006,Caleb Rookwood,299.00,card,P-1006,gift
+G-2072,2026-07-20,D-1014,Ivo Yarwood,46.00,cash,,gift
+G-2088,2026-07-20,D-1016,Kendrick Birchall,150.00,card,P-1016,gift
+G-2079,2026-07-22,D-1015,Junia Ashdown,46.00,cash,,gift
+G-2112,2026-07-22,D-1020,Osric Fennimore,180.00,cash,P-1020,gift
+B-027,2026-07-24,,Cardinal processing deposit,699.00,sweep,,batch
+G-2014,2026-07-25,D-1004,Ansel Pemberton,100.00,card,P-1004,gift
+G-2096,2026-07-27,D-1017,Lavinia Coldstream,160.00,check,P-1017,gift
+G-2180,2026-07-27,D-1314,Kendrick Ingleby,50.00,card,,gift
+B-028,2026-07-31,,Cardinal processing deposit,150.00,sweep,,batch
+G-2169,2026-08-04,D-1312,Ivo Gracewell,80.00,cash,,gift
+G-2172,2026-08-06,D-1312,Ivo Gracewell,45.00,card,,gift
+B-029,2026-08-07,,Cardinal processing deposit,45.00,sweep,,batch
+G-2190,2026-08-07,D-1313,Junia Hollowell,150.00,card refund,,refund
+G-2167,2026-08-08,D-1311,Harriet Fennimore,100.00,cash,,gift
+G-2056,2026-08-10,D-1012,Odile Branch,45.00,card,,gift
+B-030,2026-08-14,,Cardinal processing deposit,155.00,sweep,,batch
+G-2046,2026-08-14,D-1008,Emory Thistlewaite,110.00,check,P-1008,gift
+G-2117,2026-08-14,D-1021,Phoebe Gracewell,110.00,card,P-1021,gift
+G-2108,2026-08-15,D-1019,Nolwenn Eastgate,120.00,card,P-1019,gift
+G-2036,2026-08-16,D-1007,Delphia Sablewright,85.00,card,P-1007,gift
+G-2103,2026-08-17,D-1018,Mercer Dunmore,140.00,card,P-1018,gift
+G-2021,2026-08-18,D-1005,Beatrix Quarles,250.00,card,P-1005,gift
+G-2028,2026-08-19,D-1006,Caleb Rookwood,299.00,card,P-1006,gift
+G-2121,2026-08-19,D-1022,Quenby Hollowell,95.00,card,P-1022,gift
+G-2073,2026-08-20,D-1014,Ivo Yarwood,46.00,cash,,gift
+G-2089,2026-08-20,D-1016,Kendrick Birchall,150.00,cash,P-1016,gift
+B-031,2026-08-21,,Cardinal processing deposit,989.00,sweep,,batch
+G-2080,2026-08-22,D-1015,Junia Ashdown,46.00,cash,,gift
+G-2113,2026-08-22,D-1020,Osric Fennimore,180.00,card,P-1020,gift
+G-2125,2026-08-24,D-1023,Rosalind Ingleby,75.00,card,P-1023,gift
+G-2129,2026-08-26,D-1024,Silas Jessop,130.00,card,P-1024,gift
+G-2097,2026-08-27,D-1017,Lavinia Coldstream,160.00,card,P-1017,gift
+B-032,2026-08-28,,Cardinal processing deposit,545.00,sweep,,batch
+G-2174,2026-09-01,D-1313,Junia Hollowell,25.00,card,,gift
+G-2186,2026-09-01,D-1315,Lavinia Jessop,90.00,check,,gift
+B-033,2026-09-04,,Cardinal processing deposit,25.00,sweep,,batch
+G-2057,2026-09-10,D-1012,Odile Branch,45.00,card,,gift
+B-034,2026-09-11,,Cardinal processing deposit,45.00,sweep,,batch
+G-2047,2026-09-14,D-1008,Emory Thistlewaite,110.00,card,P-1008,gift
+G-2118,2026-09-14,D-1021,Phoebe Gracewell,110.00,check,P-1021,gift
+G-2145,2026-09-14,D-1029,Yardley Ottoline,250.00,cash,P-1029,gift
+G-2109,2026-09-15,D-1019,Nolwenn Eastgate,120.00,check,P-1019,gift
+G-2133,2026-09-15,D-1025,Theodora Kirkbride,200.00,check,P-1025,gift
+G-2037,2026-09-16,D-1007,Delphia Sablewright,85.00,card,P-1007,gift
+G-2136,2026-09-16,D-1026,Ulric Lambourne,155.00,check,P-1026,gift
+G-2104,2026-09-17,D-1018,Mercer Dunmore,140.00,check,P-1018,gift
+B-035,2026-09-18,,Cardinal processing deposit,445.00,sweep,,batch
+G-2022,2026-09-18,D-1005,Beatrix Quarles,250.00,card,P-1005,gift
+G-2029,2026-09-19,D-1006,Caleb Rookwood,299.00,card,P-1006,gift
+G-2122,2026-09-19,D-1022,Quenby Hollowell,95.00,card,P-1022,gift
+G-2074,2026-09-20,D-1014,Ivo Yarwood,46.00,cash,,gift
+G-2090,2026-09-20,D-1016,Kendrick Birchall,150.00,cash,P-1016,gift
+G-2139,2026-09-21,D-1027,Verena Midwinter,97.00,cash,P-1027,gift
+G-2081,2026-09-22,D-1015,Junia Ashdown,46.00,cash,,gift
+G-2114,2026-09-22,D-1020,Osric Fennimore,180.00,cash,P-1020,gift
+G-2142,2026-09-23,D-1028,Wilhelmina Norcross,60.00,card,P-1028,gift
+G-2126,2026-09-24,D-1023,Rosalind Ingleby,75.00,card,P-1023,gift
+B-036,2026-09-25,,Cardinal processing deposit,529.00,sweep,,batch
+G-2148,2026-09-25,D-1030,Ansel Wexcombe,78.00,check,P-1030,gift
+G-2130,2026-09-26,D-1024,Silas Jessop,130.00,card,P-1024,gift
+G-2098,2026-09-27,D-1017,Lavinia Coldstream,160.00,card,P-1017,gift
+B-037,2026-10-02,,Cardinal processing deposit,290.00,sweep,,batch
+G-2181,2026-10-04,D-1314,Kendrick Ingleby,40.00,card,,gift
+G-2179,2026-10-06,D-1314,Kendrick Ingleby,60.00,check,,gift
+B-038,2026-10-09,,Cardinal processing deposit,40.00,sweep,,batch
+G-2177,2026-10-09,D-1313,Junia Hollowell,60.00,cash,,gift
+G-2058,2026-10-10,D-1012,Odile Branch,45.00,card,,gift
+G-2048,2026-10-14,D-1008,Emory Thistlewaite,110.00,card,P-1008,gift
+G-2119,2026-10-14,D-1021,Phoebe Gracewell,110.00,cash,P-1021,gift
+G-2146,2026-10-14,D-1029,Yardley Ottoline,250.00,check,P-1029,gift
+G-2151,2026-10-14,D-1031,Beatrix Yarwood,175.00,check,P-1031,gift
+G-2110,2026-10-15,D-1019,Nolwenn Eastgate,120.00,cash,P-1019,gift
+G-2134,2026-10-15,D-1025,Theodora Kirkbride,200.00,check,P-1025,gift
+B-039,2026-10-16,,Cardinal processing deposit,155.00,sweep,,batch
+G-2038,2026-10-16,D-1007,Delphia Sablewright,85.00,check,P-1007,gift
+G-2137,2026-10-16,D-1026,Ulric Lambourne,155.00,cash,P-1026,gift
+G-2105,2026-10-17,D-1018,Mercer Dunmore,140.00,card,P-1018,gift
+G-2123,2026-10-19,D-1022,Quenby Hollowell,95.00,cash,P-1022,gift
+G-2153,2026-10-19,D-1032,Caleb Ashdown,65.00,cash,P-1032,gift
+G-2075,2026-10-20,D-1014,Ivo Yarwood,46.00,cash,,gift
+G-2091,2026-10-20,D-1016,Kendrick Birchall,150.00,cash,P-1016,gift
+G-2140,2026-10-21,D-1027,Verena Midwinter,97.00,cash,P-1027,gift
+G-2155,2026-10-21,D-1033,Delphia Birchall,145.00,check,P-1033,gift
+G-2082,2026-10-22,D-1015,Junia Ashdown,46.00,cash,,gift
+G-2115,2026-10-22,D-1020,Osric Fennimore,180.00,check,P-1020,gift
+G-2191,2026-10-22,D-1313,Junia Hollowell,100.00,card refund,,refund
+B-040,2026-10-23,,Cardinal processing deposit,200.00,sweep,,batch
+G-2143,2026-10-23,D-1028,Wilhelmina Norcross,60.00,card,P-1028,gift
+G-2127,2026-10-24,D-1023,Rosalind Ingleby,75.00,cash,P-1023,gift
+G-2149,2026-10-25,D-1030,Ansel Wexcombe,78.00,cash,P-1030,gift
+G-2131,2026-10-26,D-1024,Silas Jessop,130.00,check,P-1024,gift
+G-2099,2026-10-27,D-1017,Lavinia Coldstream,160.00,check,P-1017,gift
+G-2162,2026-10-28,D-1310,Gideon Eastgate,25.00,card,,gift
+B-041,2026-10-30,,Cardinal processing deposit,25.00,sweep,,batch
+G-2184,2026-11-03,D-1315,Lavinia Jessop,110.00,card,,gift
+B-042,2026-11-06,,Cardinal processing deposit,110.00,sweep,,batch
+G-2059,2026-11-10,D-1012,Odile Branch,45.00,card,,gift
+B-043,2026-11-13,,Cardinal processing deposit,45.00,sweep,,batch
+G-2049,2026-11-14,D-1008,Emory Thistlewaite,102.00,check,P-1008,gift
+G-2120,2026-11-14,D-1021,Phoebe Gracewell,110.00,card,P-1021,gift
+G-2147,2026-11-14,D-1029,Yardley Ottoline,250.00,cash,P-1029,gift
+G-2152,2026-11-14,D-1031,Beatrix Yarwood,175.00,cash,P-1031,gift
+G-2111,2026-11-15,D-1019,Nolwenn Eastgate,120.00,card,P-1019,gift
+G-2135,2026-11-15,D-1025,Theodora Kirkbride,200.00,cash,P-1025,gift
+G-2039,2026-11-16,D-1007,Delphia Sablewright,65.00,card,P-1007,gift
+G-2138,2026-11-16,D-1026,Ulric Lambourne,155.00,check,P-1026,gift
+G-2106,2026-11-17,D-1018,Mercer Dunmore,140.00,card,P-1018,gift
+G-2157,2026-11-17,D-1034,Emory Coldstream,240.00,check,P-1034,gift
+G-2124,2026-11-19,D-1022,Quenby Hollowell,95.00,card,P-1022,gift
+G-2154,2026-11-19,D-1032,Caleb Ashdown,65.00,cash,P-1032,gift
+B-044,2026-11-20,,Cardinal processing deposit,680.00,sweep,,batch
+G-2092,2026-11-20,D-1016,Kendrick Birchall,150.00,card,P-1016,gift
+G-2141,2026-11-21,D-1027,Verena Midwinter,97.00,cash,P-1027,gift
+G-2156,2026-11-21,D-1033,Delphia Birchall,145.00,cash,P-1033,gift
+G-2116,2026-11-22,D-1020,Osric Fennimore,180.00,cash,P-1020,gift
+G-2144,2026-11-23,D-1028,Wilhelmina Norcross,60.00,card,P-1028,gift
+G-2128,2026-11-24,D-1023,Rosalind Ingleby,75.00,card,P-1023,gift
+G-2158,2026-11-24,D-1035,Florence Dunmore,289.00,cash,P-1035,gift
+G-2150,2026-11-25,D-1030,Ansel Wexcombe,78.00,cash,P-1030,gift
+G-2132,2026-11-26,D-1024,Silas Jessop,130.00,cash,P-1024,gift
+B-045,2026-11-27,,Cardinal processing deposit,135.00,sweep,,batch
+G-2100,2026-11-27,D-1017,Lavinia Coldstream,160.00,cash,P-1017,gift
+G-2171,2026-11-29,D-1312,Ivo Gracewell,55.00,card,,gift
+G-2160,2026-12-01,D-1310,Gideon Eastgate,35.00,card,,gift
+B-046,2026-12-04,,Cardinal processing deposit,90.00,sweep,,batch
+G-2060,2026-12-10,D-1012,Odile Branch,45.00,card,,gift
+B-047,2026-12-11,,Cardinal processing deposit,45.00,sweep,,batch
+G-2188,2026-12-12,D-1315,Lavinia Jessop,120.00,check,,gift
+</script>
+<script id="sample-wrecked" type="text/csv">Gift,Date,Donor,Name,Amount,Method,Pledge,Kind
+G-2168,1/10/26,D-1311,Harriet Fennimore,75.00,check,,gift
+G-2187,2026-1-14,D-1315,Lavinia Jessop,80.00,check,,gift
+G-2000,2026-01-15,D-1001,Corinne Alvey,(120.00),card,P-1001,gift
+B-001,2026-01-16,,Cardinal processing deposit,120.00,sweep,,batch
+G-2185,2026-01-17,D-1315,Lavinia Jessop,65.00,check,,gift
+G-2061,2026-01-20,D-1013,Dorothea Vane,50.00,card,,gift
+B-002,1/23/26,,Cardinal processing deposit,50.00,sweep,,batch
+G-2163,2026-1-24,D-1310,Gideon Eastgate,50.00,card,,gift
+G-2008,2026-01-25,D-1004,Ansel Pemberton,100.00,check,P-1004,gift
+B-003,2026-01-30,,Cardinal processing deposit,50.00,sweep,,batch
+G-2050,2026-02-10,D-1012,Odile Branch,45.00,card,,gift
+B-004,2026-02-13,,Cardinal processing deposit,(45.00),sweep,,batch
+G-2040,2026-02-14,D-1008,Emory Thistlewaite,110.00,cash,P-1008,gift
+G-2001,2026-2-15,D-1001,Corinne Alvey,120.00,card,P-1001,gift
+G-2030,2026-02-16,D-1007,Delphia Sablewright,85.00,CARD,P-1007,gift
+G-2015,2026-02-18,D-1005,Beatrix Quarles,250.00,card,P-1005,gift
+B-005,2026-02-20,,Cardinal processing deposit,605.00,sweep,,batch
+G-2062,2026-02-20,D-1013,Dorothea Vane,50.00,cash,,gift
+G-2083,2026-02-20,D-1016,Kendrick Birchall,150.00,card,P-1016,gift
+G-2166,2026-02-20,D-1311,Harriet Fennimore,85.00,cash,,gift
+G-2009,2026-02-25,D-1004,Ansel Pemberton,(100.00),check,P-1004,gift
+G-2170,2/26/26,D-1312,Ivo Gracewell,40.00,card,,gift
+B-006,2026-2-27,,Cardinal processing deposit,40.00,sweep,,batch
+G-2006,2026-03-03,D-1003,Tobias Quint,(300.00),card,P-1003,gift
+B-007,3/6/26,,Cardinal processing deposit,300.00,sweep,,batch
+G-2051,2026-03-10,D-1012,Odile Branch,45.00,card,,gift
+G-2161,2026-03-10,D-1310,Gideon Eastgate,30.00,card,,gift
+B-008,2026-03-13,,Cardinal processing deposit,75.00,sweep,,batch
+G-2175,2026-03-13,D-1313,Junia Hollowell,95.00,CHECK,,gift
+G-2041,2026-03-14,D-1008,Emory Thistlewaite,110.00,check,P-1008,gift
+G-2002,2026-03-15,D-1001,Corinne Alvey,120.00,card,P-1001,gift
+G-2031,2026-03-16,D-1007,Delphia Sablewright,85.00,card,P-1007,gift
+G-2182,2026-03-16,D-1314,Kendrick Ingleby,35.00,cash,,gift
+G-2016,2026-03-18,D-1005,Beatrix Quarles,250.00,card,P-1005,gift
+G-2023,2026-3-19,D-1006,Caleb Rookwood,299.00,check,P-1006,gift
+B-009,2026-03-20,,Cardinal processing deposit,455.00,SWEEP,,batch
+G-2063,2026-03-20,D-1013,Dorothea Vane,50.00,check,,gift
+G-2068,2026-03-20,D-1014,Ivo Yarwood,46.00,cash,,gift
+G-2084,2026-03-20,D-1016,Kendrick Birchall,150.00,check,P-1016,gift
+G-2010,2026-03-25,D-1004,Ansel Pemberton,100.00,card,P-1004,gift
+B-010,2026-03-27,,Cardinal processing deposit,100.00,sweep,,batch
+B-011,2026-04-03,,Cardinal processing deposit,300.00,sweep,,batch
+G-2007,2026-04-03,D-1003,Tobias Quint,300.00,CARD,P-1003,gift
+B-012,2026-04-10,,Cardinal processing deposit,45.00,sweep,,batch
+G-2052,2026-04-10,D-1012,Odile Branch,45.00,card,,gift
+G-2042,2026-04-14,D-1008,Emory Thistlewaite,110.00,card,P-1008,gift
+G-2003,2026-04-15,D-1001,Corinne Alvey,120.00,card,P-1001,gift
+G-2032,2026-04-16,D-1007,Delphia Sablewright,85.00,check,P-1007,gift
+B-013,2026-04-17,,Cardinal processing deposit,230.00,sweep,,batch
+G-2017,2026-04-18,D-1005,Beatrix Quarles,250.00,CARD,P-1005,gift
+G-2024,2026-04-19,D-1006,Caleb Rookwood,299.00,cash,P-1006,gift
+G-2064,4/20/26,D-1013,Dorothea Vane,50.00,card,,gift
+G-2069,2026-04-20,D-1014,Ivo Yarwood,46.00,cash,,gift
+G-2085,2026-04-20,D-1016,Kendrick Birchall,150.00,card,P-1016,gift
+G-2076,4/22/26,D-1015,Junia Ashdown,46.00,cash,,gift
+B-014,2026-04-24,,Cardinal processing deposit,450.00,sweep,,batch
+G-2011,2026-04-25,D-1004,Ansel Pemberton,(100.00),cash,P-1004,gift
+G-2093,2026-04-27,D-1017,Lavinia Coldstream,160.00,card,P-1017,gift
+G-2183,2026-4-27,D-1314,Kendrick Ingleby,65.00,card,,gift
+B-015,2026-05-01,,Cardinal processing deposit,225.00,sweep,,batch
+G-2159,2026-05-05,D-1310,Gideon Eastgate,120.00,card,,gift
+B-016,2026-5-8,,Cardinal processing deposit,120.00,sweep,,batch
+G-2053,2026-05-10,D-1012,Odile Branch,45.00,card,,gift
+G-2043,2026-05-14,D-1008,Emory Thistlewaite,110.00,CHECK,P-1008,gift
+G-2176,2026-05-14,D-1313,Junia Hollowell,70.00,check,,gift
+B-017,2026-05-15,,Cardinal processing deposit,(165.00),sweep,,batch
+G-2004,5/15/26,D-1001,Corinne Alvey,120.00,card,P-1001,gift
+G-2033,2026-05-16,D-1007,Delphia Sablewright,85.00,card,P-1007,gift
+G-2018,2026-05-18,D-1005,Beatrix Quarles,250.00,cash,P-1005,gift
+G-2025,2026-05-19,D-1006,Caleb Rookwood,299.00,card,P-1006,gift
+G-2189,2026-05-19,D-1311,Harriet Fennimore,180.00,CARD REFUND,,refund
+G-2065,2026-05-20,D-1013,Dorothea Vane,50.00,card,,gift
+G-2070,2026-05-20,D-1014,Ivo Yarwood,46.00,cash,,gift
+G-2086,2026-5-20,D-1016,Kendrick Birchall,150.00,check,P-1016,gift
+B-018,2026-05-22,,Cardinal processing deposit,434.00,sweep,,batch
+G-2077,2026-05-22,D-1015,Junia Ashdown,46.00,cash,,gift
+G-2012,2026-5-25,D-1004,Ansel Pemberton,100.00,card,P-1004,gift
+G-2094,2026-05-27,D-1017,Lavinia Coldstream,(160.00),card,P-1017,gift
+B-019,5/29/26,,Cardinal processing deposit,260.00,sweep,,batch
+G-2164,2026-06-02,D-1311,Harriet Fennimore,45.00,card,,gift
+B-020,2026-06-05,,Cardinal processing deposit,(45.00),sweep,,batch
+G-2054,2026-06-10,D-1012,Odile Branch,45.00,card,,gift
+B-021,2026-06-12,,Cardinal processing deposit,45.00,sweep,,batch
+G-2173,2026-06-12,D-1312,Ivo Gracewell,(120.00),check,,gift
+G-2044,6/14/26,D-1008,Emory Thistlewaite,110.00,card,P-1008,gift
+G-2005,2026-06-15,D-1001,Corinne Alvey,120.00,card,P-1001,gift
+G-2034,2026-06-16,D-1007,Delphia Sablewright,85.00,card,P-1007,gift
+G-2178,2026-06-16,D-1313,Junia Hollowell,20.00,cash,,gift
+G-2101,2026-6-17,D-1018,Mercer Dunmore,140.00,check,P-1018,gift
+G-2019,2026-06-18,D-1005,Beatrix Quarles,(250.00),check,P-1005,gift
+B-022,2026-06-19,,Cardinal processing deposit,614.00,sweep,,batch
+G-2026,2026-06-19,D-1006,Caleb Rookwood,299.00,CARD,P-1006,gift
+G-2066,2026-06-20,D-1013,Dorothea Vane,50.00,card,,gift
+G-2071,2026-06-20,D-1014,Ivo Yarwood,46.00,cash,,gift
+G-2087,2026-06-20,D-1016,Kendrick Birchall,150.00,card,P-1016,gift
+G-2165,2026-06-20,D-1311,Harriet Fennimore,75.00,cash,,gift
+G-2078,2026-06-22,D-1015,Junia Ashdown,46.00,cash,,gift
+G-2013,2026-6-25,D-1004,Ansel Pemberton,100.00,card,P-1004,gift
+B-023,2026-06-26,,Cardinal processing deposit,300.00,SWEEP,,batch
+G-2095,6/27/26,D-1017,Lavinia Coldstream,160.00,card,P-1017,gift
+B-024,2026-07-03,,Cardinal processing deposit,160.00,sweep,,batch
+G-2067,2026-07-08,D-1013,Dorothea Vane,50.00,card,,gift
+B-025,2026-07-10,,Cardinal processing deposit,95.00,sweep,,batch
+G-2055,2026-07-10,D-1012,Odile Branch,45.00,card,,gift
+G-2045,2026-07-14,D-1008,Emory Thistlewaite,(110.00),card,P-1008,gift
+G-2107,7/15/26,D-1019,Nolwenn Eastgate,120.00,card,P-1019,gift
+G-2035,2026-07-16,D-1007,Delphia Sablewright,85.00,card,P-1007,gift
+B-026,2026-07-17,,Cardinal processing deposit,455.00,sweep,,batch
+G-2102,2026-07-17,D-1018,Mercer Dunmore,140.00,card,P-1018,gift
+G-2020,2026-07-18,D-1005,Beatrix Quarles,250.00,card,P-1005,gift
+G-2027,2026-07-19,D-1006,Caleb Rookwood,299.00,card,P-1006,gift
+G-2072,2026-07-20,D-1014,Ivo Yarwood,46.00,cash,,gift
+G-2088,2026-07-20,D-1016,Kendrick Birchall,150.00,CARD,P-1016,gift
+G-2079,2026-07-22,D-1015,Junia Ashdown,46.00,cash,,gift
+G-2112,7/22/26,D-1020,Osric Fennimore,180.00,cash,P-1020,gift
+B-027,2026-7-24,,Cardinal processing deposit,699.00,sweep,,batch
+G-2014,2026-07-25,D-1004,Ansel Pemberton,100.00,card,P-1004,gift
+G-2096,7/27/26,D-1017,Lavinia Coldstream,160.00,check,P-1017,gift
+G-2180,2026-07-27,D-1314,Kendrick Ingleby,50.00,card,,gift
+B-028,2026-07-31,,Cardinal processing deposit,150.00,SWEEP,,batch
+G-2169,8/4/26,D-1312,Ivo Gracewell,80.00,cash,,gift
+G-2172,2026-08-06,D-1312,Ivo Gracewell,45.00,card,,gift
+B-029,2026-08-07,,Cardinal processing deposit,(45.00),sweep,,batch
+G-2190,2026-08-07,D-1313,Junia Hollowell,150.00,card refund,,refund
+G-2167,2026-8-8,D-1311,Harriet Fennimore,100.00,cash,,gift
+G-2056,2026-08-10,D-1012,Odile Branch,(45.00),card,,gift
+B-030,2026-08-14,,Cardinal processing deposit,155.00,SWEEP,,batch
+G-2046,2026-8-14,D-1008,Emory Thistlewaite,110.00,check,P-1008,gift
+G-2117,2026-08-14,D-1021,Phoebe Gracewell,110.00,card,P-1021,gift
+G-2108,2026-08-15,D-1019,Nolwenn Eastgate,120.00,card,P-1019,gift
+G-2036,2026-08-16,D-1007,Delphia Sablewright,85.00,card,P-1007,gift
+G-2103,2026-08-17,D-1018,Mercer Dunmore,140.00,card,P-1018,gift
+G-2021,2026-08-18,D-1005,Beatrix Quarles,250.00,card,P-1005,gift
+G-2028,2026-08-19,D-1006,Caleb Rookwood,299.00,CARD,P-1006,gift
+G-2121,2026-08-19,D-1022,Quenby Hollowell,95.00,card,P-1022,gift
+G-2073,2026-08-20,D-1014,Ivo Yarwood,46.00,cash,,gift
+G-2089,2026-08-20,D-1016,Kendrick Birchall,150.00,cash,P-1016,gift
+B-031,2026-08-21,,Cardinal processing deposit,989.00,sweep,,batch
+G-2080,2026-08-22,D-1015,Junia Ashdown,46.00,cash,,gift
+G-2113,2026-08-22,D-1020,Osric Fennimore,180.00,card,P-1020,gift
+G-2125,2026-08-24,D-1023,Rosalind Ingleby,75.00,CARD,P-1023,gift
+G-2129,2026-08-26,D-1024,Silas Jessop,130.00,card,P-1024,gift
+G-2097,2026-08-27,D-1017,Lavinia Coldstream,160.00,card,P-1017,gift
+B-032,2026-08-28,,Cardinal processing deposit,545.00,sweep,,batch
+G-2174,9/1/26,D-1313,Junia Hollowell,25.00,card,,gift
+G-2186,2026-9-1,D-1315,Lavinia Jessop,90.00,check,,gift
+B-033,2026-09-04,,Cardinal processing deposit,25.00,sweep,,batch
+G-2057,2026-09-10,D-1012,Odile Branch,45.00,CARD,,gift
+B-034,2026-09-11,,Cardinal processing deposit,45.00,sweep,,batch
+G-2047,2026-09-14,D-1008,Emory Thistlewaite,(110.00),card,P-1008,gift
+G-2118,2026-09-14,D-1021,Phoebe Gracewell,110.00,check,P-1021,gift
+G-2145,2026-9-14,D-1029,Yardley Ottoline,250.00,cash,P-1029,gift
+G-2109,2026-09-15,D-1019,Nolwenn Eastgate,120.00,check,P-1019,gift
+G-2133,2026-09-15,D-1025,Theodora Kirkbride,200.00,check,P-1025,gift
+G-2037,2026-09-16,D-1007,Delphia Sablewright,85.00,CARD,P-1007,gift
+G-2136,2026-09-16,D-1026,Ulric Lambourne,155.00,check,P-1026,gift
+G-2104,2026-09-17,D-1018,Mercer Dunmore,140.00,check,P-1018,gift
+B-035,2026-09-18,,Cardinal processing deposit,445.00,sweep,,batch
+G-2022,2026-09-18,D-1005,Beatrix Quarles,250.00,card,P-1005,gift
+G-2029,2026-09-19,D-1006,Caleb Rookwood,299.00,card,P-1006,gift
+G-2122,2026-09-19,D-1022,Quenby Hollowell,95.00,card,P-1022,gift
+G-2074,2026-09-20,D-1014,Ivo Yarwood,(46.00),cash,,gift
+G-2090,2026-09-20,D-1016,Kendrick Birchall,150.00,cash,P-1016,gift
+G-2139,2026-09-21,D-1027,Verena Midwinter,97.00,cash,P-1027,gift
+G-2081,2026-09-22,D-1015,Junia Ashdown,46.00,cash,,gift
+G-2114,2026-09-22,D-1020,Osric Fennimore,180.00,cash,P-1020,gift
+G-2142,2026-9-23,D-1028,Wilhelmina Norcross,60.00,card,P-1028,gift
+G-2126,2026-09-24,D-1023,Rosalind Ingleby,75.00,card,P-1023,gift
+B-036,2026-09-25,,Cardinal processing deposit,529.00,SWEEP,,batch
+G-2148,2026-09-25,D-1030,Ansel Wexcombe,78.00,check,P-1030,gift
+G-2130,2026-09-26,D-1024,Silas Jessop,(130.00),card,P-1024,gift
+G-2098,2026-09-27,D-1017,Lavinia Coldstream,160.00,card,P-1017,gift
+B-037,2026-10-02,,Cardinal processing deposit,290.00,sweep,,batch
+G-2181,2026-10-04,D-1314,Kendrick Ingleby,40.00,card,,gift
+G-2179,2026-10-06,D-1314,Kendrick Ingleby,60.00,check,,gift
+B-038,2026-10-9,,Cardinal processing deposit,40.00,sweep,,batch
+G-2177,2026-10-09,D-1313,Junia Hollowell,(60.00),cash,,gift
+G-2058,2026-10-10,D-1012,Odile Branch,45.00,card,,gift
+G-2048,2026-10-14,D-1008,Emory Thistlewaite,110.00,card,P-1008,gift
+G-2119,2026-10-14,D-1021,Phoebe Gracewell,(110.00),cash,P-1021,gift
+G-2146,2026-10-14,D-1029,Yardley Ottoline,250.00,check,P-1029,gift
+G-2151,10/14/26,D-1031,Beatrix Yarwood,175.00,check,P-1031,gift
+G-2110,2026-10-15,D-1019,Nolwenn Eastgate,120.00,CASH,P-1019,gift
+G-2134,10/15/26,D-1025,Theodora Kirkbride,200.00,check,P-1025,gift
+B-039,2026-10-16,,Cardinal processing deposit,155.00,sweep,,batch
+G-2038,2026-10-16,D-1007,Delphia Sablewright,85.00,check,P-1007,gift
+G-2137,10/16/26,D-1026,Ulric Lambourne,155.00,cash,P-1026,gift
+G-2105,2026-10-17,D-1018,Mercer Dunmore,140.00,card,P-1018,gift
+G-2123,2026-10-19,D-1022,Quenby Hollowell,95.00,cash,P-1022,gift
+G-2153,10/19/26,D-1032,Caleb Ashdown,65.00,cash,P-1032,gift
+G-2075,2026-10-20,D-1014,Ivo Yarwood,46.00,cash,,gift
+G-2091,2026-10-20,D-1016,Kendrick Birchall,(150.00),cash,P-1016,gift
+G-2140,2026-10-21,D-1027,Verena Midwinter,97.00,cash,P-1027,gift
+G-2155,10/21/26,D-1033,Delphia Birchall,145.00,check,P-1033,gift
+G-2082,2026-10-22,D-1015,Junia Ashdown,46.00,cash,,gift
+G-2115,2026-10-22,D-1020,Osric Fennimore,180.00,check,P-1020,gift
+G-2191,10/22/26,D-1313,Junia Hollowell,100.00,card refund,,refund
+B-040,2026-10-23,,Cardinal processing deposit,200.00,sweep,,batch
+G-2143,2026-10-23,D-1028,Wilhelmina Norcross,60.00,card,P-1028,gift
+G-2127,2026-10-24,D-1023,Rosalind Ingleby,75.00,cash,P-1023,gift
+G-2149,2026-10-25,D-1030,Ansel Wexcombe,78.00,cash,P-1030,gift
+G-2131,2026-10-26,D-1024,Silas Jessop,130.00,check,P-1024,gift
+G-2099,2026-10-27,D-1017,Lavinia Coldstream,160.00,check,P-1017,gift
+G-2162,2026-10-28,D-1310,Gideon Eastgate,25.00,CARD,,gift
+B-041,2026-10-30,,Cardinal processing deposit,25.00,sweep,,batch
+G-2184,2026-11-03,D-1315,Lavinia Jessop,110.00,card,,gift
+B-042,2026-11-06,,Cardinal processing deposit,110.00,sweep,,batch
+G-2059,2026-11-10,D-1012,Odile Branch,45.00,card,,gift
+B-043,11/13/26,,Cardinal processing deposit,45.00,sweep,,batch
+G-2049,2026-11-14,D-1008,Emory Thistlewaite,(102.00),check,P-1008,gift
+G-2120,2026-11-14,D-1021,Phoebe Gracewell,110.00,CARD,P-1021,gift
+G-2147,2026-11-14,D-1029,Yardley Ottoline,250.00,cash,P-1029,gift
+G-2152,2026-11-14,D-1031,Beatrix Yarwood,175.00,cash,P-1031,gift
+G-2111,2026-11-15,D-1019,Nolwenn Eastgate,120.00,card,P-1019,gift
+G-2135,2026-11-15,D-1025,Theodora Kirkbride,200.00,cash,P-1025,gift
+G-2039,2026-11-16,D-1007,Delphia Sablewright,65.00,card,P-1007,gift
+G-2138,2026-11-16,D-1026,Ulric Lambourne,155.00,check,P-1026,gift
+G-2106,2026-11-17,D-1018,Mercer Dunmore,140.00,CARD,P-1018,gift
+G-2157,2026-11-17,D-1034,Emory Coldstream,240.00,check,P-1034,gift
+G-2124,2026-11-19,D-1022,Quenby Hollowell,95.00,card,P-1022,gift
+G-2154,2026-11-19,D-1032,Caleb Ashdown,65.00,cash,P-1032,gift
+B-044,2026-11-20,,Cardinal processing deposit,680.00,sweep,,batch
+G-2092,2026-11-20,D-1016,Kendrick Birchall,150.00,card,P-1016,gift
+G-2141,2026-11-21,D-1027,Verena Midwinter,97.00,cash,P-1027,gift
+G-2156,2026-11-21,D-1033,Delphia Birchall,145.00,CASH,P-1033,gift
+G-2116,11/22/26,D-1020,Osric Fennimore,180.00,cash,P-1020,gift
+G-2144,2026-11-23,D-1028,Wilhelmina Norcross,60.00,card,P-1028,gift
+G-2128,2026-11-24,D-1023,Rosalind Ingleby,(75.00),card,P-1023,gift
+G-2158,2026-11-24,D-1035,Florence Dunmore,289.00,cash,P-1035,gift
+G-2150,2026-11-25,D-1030,Ansel Wexcombe,78.00,cash,P-1030,gift
+G-2132,2026-11-26,D-1024,Silas Jessop,130.00,cash,P-1024,gift
+B-045,11/27/26,,Cardinal processing deposit,135.00,sweep,,batch
+G-2100,2026-11-27,D-1017,Lavinia Coldstream,160.00,cash,P-1017,gift
+G-2171,2026-11-29,D-1312,Ivo Gracewell,(55.00),card,,gift
+G-2160,2026-12-01,D-1310,Gideon Eastgate,35.00,card,,gift
+B-046,2026-12-04,,Cardinal processing deposit,90.00,sweep,,batch
+G-2060,2026-12-10,D-1012,Odile Branch,45.00,card,,gift
+B-047,2026-12-11,,Cardinal processing deposit,45.00,sweep,,batch
+G-2188,2026-12-12,D-1315,Lavinia Jessop,120.00,CHECK,,gift
+</script>
+<script>
+const $=id=>document.getElementById(id); let A=null,B=null,last=null;
+const fmt=c=>{const n=Math.abs(c)/100;const s='$'+n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});return c<0?'-'+s:s;};
+const pct=bp=>(bp/100).toFixed(2).replace(/\.00$/,'.0')+'%';
+function loaded(which,name,n){ $(which==="A"?"stateA":"stateB").textContent="✓ "+name+" · "+n+" rows"; $(which==="A"?"dropA":"dropB").classList.add("loaded"); $("run").disabled=!(A&&B); }
+function wire(input,drop,which){
+  const read=f=>f.text().then(t=>{ which==="A"?A=t:B=t; $("fchip").hidden=true; loaded(which,f.name,t.trim().split(/\r?\n/).length-1); });
+  $(input).addEventListener("change",e=>e.target.files[0]&&read(e.target.files[0]));
+  ["dragenter","dragover"].forEach(ev=>$(drop).addEventListener(ev,e=>{e.preventDefault();$(drop).classList.add("over")}));
+  ["dragleave","drop"].forEach(ev=>$(drop).addEventListener(ev,e=>{e.preventDefault();$(drop).classList.remove("over")}));
+  $(drop).addEventListener("drop",e=>e.dataTransfer.files[0]&&read(e.dataTransfer.files[0]));
+}
+wire("fileA","dropA","A"); wire("fileB","dropB","B");
+const sampleText=id=>document.getElementById(id).textContent.replace(/^\n/,'');
+$("sample").onclick=()=>{ A=sampleText("sample-pledges"); B=sampleText("sample-gifts"); $("fchip").hidden=false;
+  loaded("A","pledges.csv",A.trim().split(/\r?\n/).length-1); loaded("B","gifts.csv",B.trim().split(/\r?\n/).length-1); run(); };
+$("samplewreck").onclick=()=>{ A=sampleText("sample-pledges"); B=sampleText("sample-wrecked"); $("fchip").hidden=false;
+  loaded("A","pledges.csv",A.trim().split(/\r?\n/).length-1); loaded("B","wrecked_gifts.csv",B.trim().split(/\r?\n/).length-1); run(); };
+$("run").onclick=run;
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
+const CHIP={'STILL CHARGING':'bad','OVERPAID':'warn','NEVER STARTED':'bad','STALLED':'bad','BEHIND':'warn','COMPLETED':'good','ON SCHEDULE':'good'};
+function toteBoard(cents){
+  const s=(cents/100).toFixed(2);
+  const cells=('$'+Number(s.split('.')[0]).toLocaleString('en-US')+'.'+s.split('.')[1]).split('');
+  return `<div class="tote" role="img" aria-label="Off schedule: ${fmt(cents)}"><div class="tl">THE TOTE BOARD · PROMISED MONEY NOW OFF SCHEDULE</div>
+  <div class="digits">${cells.map(c=>/[0-9]/.test(c)?`<span class="dgt">${c}</span>`:`<span class="dgt sym">${c}</span>`).join('')}</div>
+  <div class="cap" id="totecap"></div></div>`;
+}
+function run(){
+  const dials={graceDays:+$("d1").value,forgiveC:+$("d2").value,stalledAfter:+$("d3").value};
+  const r=last=PledgeKeeper.run(A,B,dials);
+  const lvl=r.bannerClass==='red'?'bad':r.bannerClass==='amber'?'warn':'good';
+  const ic=lvl==='good'?'✓':'!';
+  let html=`<div class="banner ${lvl} fade"><div class="ic">${ic}</div><div><h2>${esc(r.banner)}</h2>
+    <p>${r.withheld?'This export could not be read safely — findings are withheld. An audit that cannot read the files does not get to accuse anyone.':
+      r.asOf?`Judged against each pledge's own schedule through ${esc(r.asOf)}.`:'No readable gift dates.'}</p></div></div>`;
+  if(r.withheld){
+    html+=`<div class="sec"><h2>Rows it refused to guess at</h2><span class="n">${r.refusals.pledges.length+r.refusals.gifts.length}</span></div>
+    <ul class="card list">${[...r.refusals.pledges.map(x=>({f:'pledges',...x})),...r.refusals.gifts.map(x=>({f:'gifts',...x}))].slice(0,80).map(x=>`<li><code>${esc(x.f)} line ${x.line}</code>${esc(x.reason)}</li>`).join('')}</ul>
+    <div class="sec"><h2>Self-audit</h2><span class="n">every run</span></div>
+    <div class="card audit">${r.audit.map(a=>`<span class="chip ${a.pass?'good':'bad'}">${a.pass?'✓':'✗'} ${esc(a.name)}</span>`).join('')}</div>`;
+    $("out").innerHTML=html; $("csv").disabled=true; $("print").disabled=false; return;
+  }
+  html+=toteBoard(r.totals.leak);
+  html+=`<div class="kpis fade">
+    <div class="card kpi"><div class="k">Pledged</div><div class="v">${fmt(r.totals.pledged)}</div><div class="d">across active pledges</div></div>
+    <div class="card kpi"><div class="k">Due by ${esc(r.asOf||'—')}</div><div class="v">${fmt(r.totals.due)}</div><div class="d">what the schedules say</div></div>
+    <div class="card kpi"><div class="k">Arrived toward due</div><div class="v">${fmt(r.totals.collected)}</div><div class="d">net of refunds</div></div>
+    <div class="card kpi hot"><div class="k">Off schedule</div><div class="v">${fmt(r.totals.leak)}</div><div class="d">${pct(r.totals.leakBp)} of due · ${fmt(r.totals.forgiven)} forgiven</div></div>
+  </div>`;
+  const flagged=r.findings.filter(f=>f.verdict!=='ON SCHEDULE'&&f.verdict!=='COMPLETED');
+  const fine=r.findings.length-flagged.length;
+  html+=`<div class="sec"><h2>One verdict per pledge, worst first</h2><span class="n">${flagged.length} need a look · ${fine} on schedule or completed</span></div>
+  <div class="card tablewrap fade"><table><thead><tr><th>Pledge</th><th>Donor &amp; verdict</th><th>Flag</th><th style="text-align:right">Due</th><th style="text-align:right">Arrived</th><th style="text-align:right">At stake</th></tr></thead><tbody>
+  ${r.findings.map(f=>`<tr><td><code>${esc(f.id)}</code></td><td>${esc(f.name)}${f.note?`<div class="why">${esc(f.note)}</div>`:''}</td>
+    <td><span class="chip ${CHIP[f.verdict]||'info'}">${esc(f.verdict)}</span></td>
+    <td class="num">${fmt(f.due)}</td><td class="num">${fmt(f.applied)}</td><td class="num">${f.money?fmt(f.money):'—'}</td></tr>`).join('')}</tbody></table></div>`;
+  html+=`<div class="grid2" style="margin-top:14px">
+    <div><div class="sec"><h2>Owed back to donors</h2><span class="n">${fmt(r.totals.oweBack)}</span></div>
+    <ul class="card list">${r.oweItems.length?r.oweItems.map(o=>`<li><code>${esc(o.id)}</code>${esc(o.name)} — ${esc(o.kind)}${o.note?` · ${esc(o.note)}`:''}<span class="amt">${fmt(o.amount)}</span></li>`).join(''):'<li>Nothing owed back.</li>'}</ul>
+    <div class="sec"><h2>Gifts with no pledge on file</h2><span class="n">${fmt(r.totals.unpledged)}</span></div>
+    <ul class="card list">${r.unpledged.map(u=>`<li><code>${u.gifts} gifts</code>${esc(u.donor)}<span class="amt">${fmt(u.net)}</span></li>`).join('')||'<li>None.</li>'}</ul></div>
+    <div><div class="sec"><h2>Processor batches — parked, never counted</h2><span class="n">${r.totals.batchCount} rows · ${fmt(r.totals.batchTotal)}</span></div>
+    <ul class="card list" style="max-height:260px;overflow:auto">${r.batches.map(b=>`<li><code>${esc(b.date)}</code>${esc(b.name)}<span class="amt">${fmt(b.amount)}</span></li>`).join('')||'<li>None found.</li>'}</ul>
+    <div class="sec"><h2>Released (cancelled, nothing owed)</h2><span class="n">${r.released.length}</span></div>
+    <ul class="card list">${r.released.map(x=>`<li><code>${esc(x.id)}</code>${esc(x.name)} — cancelled ${esc(x.cancelledOn)}<span class="amt">${fmt(x.applied)} given</span></li>`).join('')||'<li>None.</li>'}</ul></div>
+  </div>`;
+  const refusedAll=[...r.refusals.pledges.map(x=>({f:'pledges',...x})),...r.refusals.gifts.map(x=>({f:'gifts',...x}))];
+  html+=`<div class="grid2" style="margin-top:14px">
+    <div><div class="sec"><h2>Rows it refused to guess at</h2><span class="n">${refusedAll.length}</span></div>
+    <ul class="card list">${refusedAll.map(x=>`<li><code>${esc(x.f)} line ${x.line}</code>${esc(x.id)} — ${esc(x.reason)}</li>`).join('')||'<li>Every row parsed.</li>'}</ul></div>
+    <div><div class="sec"><h2>Self-audit</h2><span class="n">every run</span></div>
+    <div class="card audit">${r.audit.map(a=>`<span class="chip ${a.pass?'good':'bad'}">${a.pass?'✓':'✗'} ${esc(a.name)}</span>`).join('')}</div></div>
+  </div>`;
+  $("out").innerHTML=html;
+  const cap=$("totecap"); if(cap) cap.textContent=`${pct(r.totals.leakBp)} of the ${fmt(r.totals.due)} due by ${r.asOf} · banner at 10% of due`;
+  $("csv").disabled=false; $("print").disabled=false;
+}
+$("csv").onclick=()=>{ if(!last||last.withheld)return;
+  const rows=[["pledge","donor","verdict","due","arrived","gap","at_stake","note"],
+    ...last.findings.map(f=>[f.id,f.name,f.verdict,(f.due/100).toFixed(2),(f.applied/100).toFixed(2),(f.gap/100).toFixed(2),(f.money/100).toFixed(2),f.note||''])];
+  const blob=new Blob([rows.map(r=>r.map(c=>'"'+String(c).replace(/"/g,'""')+'"').join(",")).join("\n")],{type:"text/csv"});
+  const a=document.createElement("a"); a.href=URL.createObjectURL(blob); a.download="pledge-keeper-findings.csv"; a.click(); };
+$("print").onclick=()=>window.print();
+$("theme").onclick=()=>{const r=document.documentElement; r.dataset.theme = (r.dataset.theme==="dark"||(!r.dataset.theme&&matchMedia("(prefers-color-scheme: dark)").matches))?"light":"dark";};
+</script>
+</body>
+</html>

@@ -1,0 +1,17 @@
+23625f226690601b66c7e6edb9376f7a  index.html
+c64bea177c2c8427ade6f446c6cc5e84  tool.html
+e7cdecce148e664001f2d55df0f8f583  prompts.txt
+66ba21f5d335cfaa4f5d768f1a6c97b5  prompts.html
+da76f9b84715e91e34ad15ea3d678e11  checker.py
+d77b897eb00a752c636a1f14dba93d63  SPEC.md
+88f478dd1d01166d86e3c1aed1091629  engine.js
+36502c19aa794dc0605b3f3b83d5fb1f  engine_v1.js
+24f19751d4cbf8be4d71411a559b0da4  engine_v2.js
+7c00ae6cdb0922e241047adb58d01624  v1.html
+8c0be4426e4d89e436b30c0eea5547a8  v2.html
+a77891ebf017cdf5a045ae8d908c690a  README.txt
+b2671628e489994aff922e6ff394e995  og.png
+471465ed5dd6579aed80a169cde97836  Pledge_Keeper_KIT.zip
+354bbffa468860caaddad5ff69e8c13b  sample/pledges.csv
+68258106fef740591c036a8a5172e5ad  sample/gifts.csv
+6fabcccd30fd110aac2dbde7f7b4d17c  sample/wrecked_gifts.csv

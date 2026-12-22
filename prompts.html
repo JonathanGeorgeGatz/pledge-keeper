@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Pledge Keeper — the exact prompts · Build It With AI</title>
+<style>
+:root{--bg:#f6f1e6;--panel:#fffdf7;--ink:#1d2230;--dim:#5c6172;--line:#e3dcc9;--board:#283569;--green:#2f8f4e;
+--m:ui-monospace,"SF Mono",Menlo,Consolas,monospace;--f:-apple-system,"Segoe UI",Inter,Helvetica,Arial,sans-serif}
+@media (prefers-color-scheme:dark){:root{--bg:#141830;--panel:#1b2140;--ink:#eef0f6;--dim:#a7acbd;--line:#2d3558;--green:#4fae73}}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 var(--f)}
+.bar{background:var(--board);color:#f6f1e6;padding:14px 20px;font-weight:800}
+.bar a{color:#aebadf;text-decoration:none;font-weight:600;float:right}
+main{max-width:860px;margin:0 auto;padding:26px 18px 60px}
+pre{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:20px;white-space:pre-wrap;font:13.5px/1.6 var(--m)}
+</style></head><body>
+<div class="bar">The Pledge Keeper — the exact prompts <a href="index.html">&larr; back</a></div>
+<main><pre>THE PLEDGE KEEPER — the exact prompts from Episode 58, word for word.
+(Build arc: the data was the trap. The build was never hard — reading the export was.)
+
+================================================================= PROMPT 1 — the lazy sentence
+Build me a single-file HTML tool for a small nonprofit: it loads our donation export
+CSV and our pledge list CSV and shows how much of what was pledged we collected this
+year, with a total and a leaderboard of our most generous donors.
+
+(The result is v1.html. It read all 239 rows of the gifts export as money coming in —
+refunds included, and the processor&#x27;s weekly batch deposits included, which restate the
+same card gifts a second time. It reported 108.5% collected and crowned &quot;Cardinal
+processing deposit&quot; the most generous donor of the year, and bragged that it skipped
+zero rows.)
+
+================================================================= PROMPT 2 — the overcorrection
+Your report counted the processor&#x27;s weekly batch deposit rows as donations. Those are
+sweeps of card gifts already in the file. Rebuild it so it never trusts a row it can&#x27;t
+verify: skip the batches, only credit money that names the pledge it belongs to, and
+show me exactly who still owes what from the pledge list, donor by donor, so we can
+follow up.
+
+(The result is v2.html. It skipped the batches — and swore off trust altogether: any
+gift without a pledge reference credited no one and was flagged an &quot;undocumented
+payment&quot; (66 of them); cancelled pledges still &quot;owed&quot;; a garbled pledge row was billed
+at face value; and it invented arrears interest at 1.5% a month. Verdict: donors owe
+$13,014.13, thirty demand letters recommended.)
+
+================================================================= PROMPT 3 — the rules, written down
+Start over from the attached SPEC.md and build exactly what it says, nothing more:
+
+- Money moves in integer cents. A date that names no real calendar day is refused with
+  its file and line number. Duplicate ids hold every copy. Rows the tool refuses are
+  listed, never guessed at.
+- Kind column decides everything: gift, refund, or batch. A batch row is PARKED — shown
+  with its total, never added, because it restates gifts already in the file. Refunds
+  subtract from the same donor&#x27;s money before anything applies.
+- Gifts with a pledge reference apply to that pledge; the rest apply to the donor&#x27;s
+  pledges oldest-first. A donor with no pledge goes on their own shelf.
+- Every pledge answers to ITS OWN schedule: monthly installments step by calendar month
+  (day-clamped) from its start date; due = installments landed by the as-of date, minus
+  the grace dial. One verdict per pledge, worst first: STILL CHARGING a cancelled donor,
+  OVERPAID, NEVER STARTED, STALLED, BEHIND, ON SCHEDULE. Money the charity owes BACK
+  (post-cancel charges, overpayments) goes on its own shelf, flagged loudest.
+- Dials: grace 0/15/30 days · forgive gaps up to $0/$10/$25 · stalled after 2/3/5 misses.
+- Banner: DO NOT BUDGET ON THESE PLEDGES past 10% of due off schedule.
+- Self-audit on every run: one verdict per pledge; due = collected + off-schedule +
+  forgiven to the cent; refusals within 10% per file; order-independent output. If the
+  self-audit fails or more than 10% of a file is unreadable, print DO NOT TRUST THIS
+  AUDIT and withhold every finding.
+
+(The result is tool.html, the engine shipped in this folder as engine.js, verified
+against an independent Python implementation — checker.py — across 11 runs and nearly
+three thousand compared values, with zero disagreements.)
+</pre></main></body></html>

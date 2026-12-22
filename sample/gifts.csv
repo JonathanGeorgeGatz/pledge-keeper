@@ -1,0 +1,240 @@
+Gift,Date,Donor,Name,Amount,Method,Pledge,Kind
+G-2168,2026-01-10,D-1311,Harriet Fennimore,75.00,check,,gift
+G-2187,2026-01-14,D-1315,Lavinia Jessop,80.00,check,,gift
+G-2000,2026-01-15,D-1001,Corinne Alvey,120.00,card,P-1001,gift
+B-001,2026-01-16,,Cardinal processing deposit,120.00,sweep,,batch
+G-2185,2026-01-17,D-1315,Lavinia Jessop,65.00,check,,gift
+G-2061,2026-01-20,D-1013,Dorothea Vane,50.00,card,,gift
+B-002,2026-01-23,,Cardinal processing deposit,50.00,sweep,,batch
+G-2163,2026-01-24,D-1310,Gideon Eastgate,50.00,card,,gift
+G-2008,2026-01-25,D-1004,Ansel Pemberton,100.00,check,P-1004,gift
+B-003,2026-01-30,,Cardinal processing deposit,50.00,sweep,,batch
+G-2050,2026-02-10,D-1012,Odile Branch,45.00,card,,gift
+B-004,2026-02-13,,Cardinal processing deposit,45.00,sweep,,batch
+G-2040,2026-02-14,D-1008,Emory Thistlewaite,110.00,cash,P-1008,gift
+G-2001,2026-02-15,D-1001,Corinne Alvey,120.00,card,P-1001,gift
+G-2030,2026-02-16,D-1007,Delphia Sablewright,85.00,card,P-1007,gift
+G-2015,2026-02-18,D-1005,Beatrix Quarles,250.00,card,P-1005,gift
+B-005,2026-02-20,,Cardinal processing deposit,605.00,sweep,,batch
+G-2062,2026-02-20,D-1013,Dorothea Vane,50.00,cash,,gift
+G-2083,2026-02-20,D-1016,Kendrick Birchall,150.00,card,P-1016,gift
+G-2166,2026-02-20,D-1311,Harriet Fennimore,85.00,cash,,gift
+G-2009,2026-02-25,D-1004,Ansel Pemberton,100.00,check,P-1004,gift
+G-2170,2026-02-26,D-1312,Ivo Gracewell,40.00,card,,gift
+B-006,2026-02-27,,Cardinal processing deposit,40.00,sweep,,batch
+G-2006,2026-03-03,D-1003,Tobias Quint,300.00,card,P-1003,gift
+B-007,2026-03-06,,Cardinal processing deposit,300.00,sweep,,batch
+G-2051,2026-03-10,D-1012,Odile Branch,45.00,card,,gift
+G-2161,2026-03-10,D-1310,Gideon Eastgate,30.00,card,,gift
+B-008,2026-03-13,,Cardinal processing deposit,75.00,sweep,,batch
+G-2175,2026-03-13,D-1313,Junia Hollowell,95.00,check,,gift
+G-2041,2026-03-14,D-1008,Emory Thistlewaite,110.00,check,P-1008,gift
+G-2002,2026-03-15,D-1001,Corinne Alvey,120.00,card,P-1001,gift
+G-2031,2026-03-16,D-1007,Delphia Sablewright,85.00,card,P-1007,gift
+G-2182,2026-03-16,D-1314,Kendrick Ingleby,35.00,cash,,gift
+G-2016,2026-03-18,D-1005,Beatrix Quarles,250.00,card,P-1005,gift
+G-2023,2026-03-19,D-1006,Caleb Rookwood,299.00,check,P-1006,gift
+B-009,2026-03-20,,Cardinal processing deposit,455.00,sweep,,batch
+G-2063,2026-03-20,D-1013,Dorothea Vane,50.00,check,,gift
+G-2068,2026-03-20,D-1014,Ivo Yarwood,46.00,cash,,gift
+G-2084,2026-03-20,D-1016,Kendrick Birchall,150.00,check,P-1016,gift
+G-2010,2026-03-25,D-1004,Ansel Pemberton,100.00,card,P-1004,gift
+B-010,2026-03-27,,Cardinal processing deposit,100.00,sweep,,batch
+B-011,2026-04-03,,Cardinal processing deposit,300.00,sweep,,batch
+G-2007,2026-04-03,D-1003,Tobias Quint,300.00,card,P-1003,gift
+B-012,2026-04-10,,Cardinal processing deposit,45.00,sweep,,batch
+G-2052,2026-04-10,D-1012,Odile Branch,45.00,card,,gift
+G-2042,2026-04-14,D-1008,Emory Thistlewaite,110.00,card,P-1008,gift
+G-2003,2026-04-15,D-1001,Corinne Alvey,120.00,card,P-1001,gift
+G-2032,2026-04-16,D-1007,Delphia Sablewright,85.00,check,P-1007,gift
+B-013,2026-04-17,,Cardinal processing deposit,230.00,sweep,,batch
+G-2017,2026-04-18,D-1005,Beatrix Quarles,250.00,card,P-1005,gift
+G-2024,2026-04-19,D-1006,Caleb Rookwood,299.00,cash,P-1006,gift
+G-2064,2026-04-20,D-1013,Dorothea Vane,50.00,card,,gift
+G-2069,2026-04-20,D-1014,Ivo Yarwood,46.00,cash,,gift
+G-2085,2026-04-20,D-1016,Kendrick Birchall,150.00,card,P-1016,gift
+G-2076,2026-04-22,D-1015,Junia Ashdown,46.00,cash,,gift
+B-014,2026-04-24,,Cardinal processing deposit,450.00,sweep,,batch
+G-2011,2026-04-25,D-1004,Ansel Pemberton,100.00,cash,P-1004,gift
+G-2093,2026-04-27,D-1017,Lavinia Coldstream,160.00,card,P-1017,gift
+G-2183,2026-04-27,D-1314,Kendrick Ingleby,65.00,card,,gift
+B-015,2026-05-01,,Cardinal processing deposit,225.00,sweep,,batch
+G-2159,2026-05-05,D-1310,Gideon Eastgate,120.00,card,,gift
+B-016,2026-05-08,,Cardinal processing deposit,120.00,sweep,,batch
+G-2053,2026-05-10,D-1012,Odile Branch,45.00,card,,gift
+G-2043,2026-05-14,D-1008,Emory Thistlewaite,110.00,check,P-1008,gift
+G-2176,2026-05-14,D-1313,Junia Hollowell,70.00,check,,gift
+B-017,2026-05-15,,Cardinal processing deposit,165.00,sweep,,batch
+G-2004,2026-05-15,D-1001,Corinne Alvey,120.00,card,P-1001,gift
+G-2033,2026-05-16,D-1007,Delphia Sablewright,85.00,card,P-1007,gift
+G-2018,2026-05-18,D-1005,Beatrix Quarles,250.00,cash,P-1005,gift
+G-2025,2026-05-19,D-1006,Caleb Rookwood,299.00,card,P-1006,gift
+G-2189,2026-05-19,D-1311,Harriet Fennimore,180.00,card refund,,refund
+G-2065,2026-05-20,D-1013,Dorothea Vane,50.00,card,,gift
+G-2070,2026-05-20,D-1014,Ivo Yarwood,46.00,cash,,gift
+G-2086,2026-05-20,D-1016,Kendrick Birchall,150.00,check,P-1016,gift
+B-018,2026-05-22,,Cardinal processing deposit,434.00,sweep,,batch
+G-2077,2026-05-22,D-1015,Junia Ashdown,46.00,cash,,gift
+G-2012,2026-05-25,D-1004,Ansel Pemberton,100.00,card,P-1004,gift
+G-2094,2026-05-27,D-1017,Lavinia Coldstream,160.00,card,P-1017,gift
+B-019,2026-05-29,,Cardinal processing deposit,260.00,sweep,,batch
+G-2164,2026-06-02,D-1311,Harriet Fennimore,45.00,card,,gift
+B-020,2026-06-05,,Cardinal processing deposit,45.00,sweep,,batch
+G-2054,2026-06-10,D-1012,Odile Branch,45.00,card,,gift
+B-021,2026-06-12,,Cardinal processing deposit,45.00,sweep,,batch
+G-2173,2026-06-12,D-1312,Ivo Gracewell,120.00,check,,gift
+G-2044,2026-06-14,D-1008,Emory Thistlewaite,110.00,card,P-1008,gift
+G-2005,2026-06-15,D-1001,Corinne Alvey,120.00,card,P-1001,gift
+G-2034,2026-06-16,D-1007,Delphia Sablewright,85.00,card,P-1007,gift
+G-2178,2026-06-16,D-1313,Junia Hollowell,20.00,cash,,gift
+G-2101,2026-06-17,D-1018,Mercer Dunmore,140.00,check,P-1018,gift
+G-2019,2026-06-18,D-1005,Beatrix Quarles,250.00,check,P-1005,gift
+B-022,2026-06-19,,Cardinal processing deposit,614.00,sweep,,batch
+G-2026,2026-06-19,D-1006,Caleb Rookwood,299.00,card,P-1006,gift
+G-2066,2026-06-20,D-1013,Dorothea Vane,50.00,card,,gift
+G-2071,2026-06-20,D-1014,Ivo Yarwood,46.00,cash,,gift
+G-2087,2026-06-20,D-1016,Kendrick Birchall,150.00,card,P-1016,gift
+G-2165,2026-06-20,D-1311,Harriet Fennimore,75.00,cash,,gift
+G-2078,2026-06-22,D-1015,Junia Ashdown,46.00,cash,,gift
+G-2013,2026-06-25,D-1004,Ansel Pemberton,100.00,card,P-1004,gift
+B-023,2026-06-26,,Cardinal processing deposit,300.00,sweep,,batch
+G-2095,2026-06-27,D-1017,Lavinia Coldstream,160.00,card,P-1017,gift
+B-024,2026-07-03,,Cardinal processing deposit,160.00,sweep,,batch
+G-2067,2026-07-08,D-1013,Dorothea Vane,50.00,card,,gift
+B-025,2026-07-10,,Cardinal processing deposit,95.00,sweep,,batch
+G-2055,2026-07-10,D-1012,Odile Branch,45.00,card,,gift
+G-2045,2026-07-14,D-1008,Emory Thistlewaite,110.00,card,P-1008,gift
+G-2107,2026-07-15,D-1019,Nolwenn Eastgate,120.00,card,P-1019,gift
+G-2035,2026-07-16,D-1007,Delphia Sablewright,85.00,card,P-1007,gift
+B-026,2026-07-17,,Cardinal processing deposit,455.00,sweep,,batch
+G-2102,2026-07-17,D-1018,Mercer Dunmore,140.00,card,P-1018,gift
+G-2020,2026-07-18,D-1005,Beatrix Quarles,250.00,card,P-1005,gift
+G-2027,2026-07-19,D-1006,Caleb Rookwood,299.00,card,P-1006,gift
+G-2072,2026-07-20,D-1014,Ivo Yarwood,46.00,cash,,gift
+G-2088,2026-07-20,D-1016,Kendrick Birchall,150.00,card,P-1016,gift
+G-2079,2026-07-22,D-1015,Junia Ashdown,46.00,cash,,gift
+G-2112,2026-07-22,D-1020,Osric Fennimore,180.00,cash,P-1020,gift
+B-027,2026-07-24,,Cardinal processing deposit,699.00,sweep,,batch
+G-2014,2026-07-25,D-1004,Ansel Pemberton,100.00,card,P-1004,gift
+G-2096,2026-07-27,D-1017,Lavinia Coldstream,160.00,check,P-1017,gift
+G-2180,2026-07-27,D-1314,Kendrick Ingleby,50.00,card,,gift
+B-028,2026-07-31,,Cardinal processing deposit,150.00,sweep,,batch
+G-2169,2026-08-04,D-1312,Ivo Gracewell,80.00,cash,,gift
+G-2172,2026-08-06,D-1312,Ivo Gracewell,45.00,card,,gift
+B-029,2026-08-07,,Cardinal processing deposit,45.00,sweep,,batch
+G-2190,2026-08-07,D-1313,Junia Hollowell,150.00,card refund,,refund
+G-2167,2026-08-08,D-1311,Harriet Fennimore,100.00,cash,,gift
+G-2056,2026-08-10,D-1012,Odile Branch,45.00,card,,gift
+B-030,2026-08-14,,Cardinal processing deposit,155.00,sweep,,batch
+G-2046,2026-08-14,D-1008,Emory Thistlewaite,110.00,check,P-1008,gift
+G-2117,2026-08-14,D-1021,Phoebe Gracewell,110.00,card,P-1021,gift
+G-2108,2026-08-15,D-1019,Nolwenn Eastgate,120.00,card,P-1019,gift
+G-2036,2026-08-16,D-1007,Delphia Sablewright,85.00,card,P-1007,gift
+G-2103,2026-08-17,D-1018,Mercer Dunmore,140.00,card,P-1018,gift
+G-2021,2026-08-18,D-1005,Beatrix Quarles,250.00,card,P-1005,gift
+G-2028,2026-08-19,D-1006,Caleb Rookwood,299.00,card,P-1006,gift
+G-2121,2026-08-19,D-1022,Quenby Hollowell,95.00,card,P-1022,gift
+G-2073,2026-08-20,D-1014,Ivo Yarwood,46.00,cash,,gift
+G-2089,2026-08-20,D-1016,Kendrick Birchall,150.00,cash,P-1016,gift
+B-031,2026-08-21,,Cardinal processing deposit,989.00,sweep,,batch
+G-2080,2026-08-22,D-1015,Junia Ashdown,46.00,cash,,gift
+G-2113,2026-08-22,D-1020,Osric Fennimore,180.00,card,P-1020,gift
+G-2125,2026-08-24,D-1023,Rosalind Ingleby,75.00,card,P-1023,gift
+G-2129,2026-08-26,D-1024,Silas Jessop,130.00,card,P-1024,gift
+G-2097,2026-08-27,D-1017,Lavinia Coldstream,160.00,card,P-1017,gift
+B-032,2026-08-28,,Cardinal processing deposit,545.00,sweep,,batch
+G-2174,2026-09-01,D-1313,Junia Hollowell,25.00,card,,gift
+G-2186,2026-09-01,D-1315,Lavinia Jessop,90.00,check,,gift
+B-033,2026-09-04,,Cardinal processing deposit,25.00,sweep,,batch
+G-2057,2026-09-10,D-1012,Odile Branch,45.00,card,,gift
+B-034,2026-09-11,,Cardinal processing deposit,45.00,sweep,,batch
+G-2047,2026-09-14,D-1008,Emory Thistlewaite,110.00,card,P-1008,gift
+G-2118,2026-09-14,D-1021,Phoebe Gracewell,110.00,check,P-1021,gift
+G-2145,2026-09-14,D-1029,Yardley Ottoline,250.00,cash,P-1029,gift
+G-2109,2026-09-15,D-1019,Nolwenn Eastgate,120.00,check,P-1019,gift
+G-2133,2026-09-15,D-1025,Theodora Kirkbride,200.00,check,P-1025,gift
+G-2037,2026-09-16,D-1007,Delphia Sablewright,85.00,card,P-1007,gift
+G-2136,2026-09-16,D-1026,Ulric Lambourne,155.00,check,P-1026,gift
+G-2104,2026-09-17,D-1018,Mercer Dunmore,140.00,check,P-1018,gift
+B-035,2026-09-18,,Cardinal processing deposit,445.00,sweep,,batch
+G-2022,2026-09-18,D-1005,Beatrix Quarles,250.00,card,P-1005,gift
+G-2029,2026-09-19,D-1006,Caleb Rookwood,299.00,card,P-1006,gift
+G-2122,2026-09-19,D-1022,Quenby Hollowell,95.00,card,P-1022,gift
+G-2074,2026-09-20,D-1014,Ivo Yarwood,46.00,cash,,gift
+G-2090,2026-09-20,D-1016,Kendrick Birchall,150.00,cash,P-1016,gift
+G-2139,2026-09-21,D-1027,Verena Midwinter,97.00,cash,P-1027,gift
+G-2081,2026-09-22,D-1015,Junia Ashdown,46.00,cash,,gift
+G-2114,2026-09-22,D-1020,Osric Fennimore,180.00,cash,P-1020,gift
+G-2142,2026-09-23,D-1028,Wilhelmina Norcross,60.00,card,P-1028,gift
+G-2126,2026-09-24,D-1023,Rosalind Ingleby,75.00,card,P-1023,gift
+B-036,2026-09-25,,Cardinal processing deposit,529.00,sweep,,batch
+G-2148,2026-09-25,D-1030,Ansel Wexcombe,78.00,check,P-1030,gift
+G-2130,2026-09-26,D-1024,Silas Jessop,130.00,card,P-1024,gift
+G-2098,2026-09-27,D-1017,Lavinia Coldstream,160.00,card,P-1017,gift
+B-037,2026-10-02,,Cardinal processing deposit,290.00,sweep,,batch
+G-2181,2026-10-04,D-1314,Kendrick Ingleby,40.00,card,,gift
+G-2179,2026-10-06,D-1314,Kendrick Ingleby,60.00,check,,gift
+B-038,2026-10-09,,Cardinal processing deposit,40.00,sweep,,batch
+G-2177,2026-10-09,D-1313,Junia Hollowell,60.00,cash,,gift
+G-2058,2026-10-10,D-1012,Odile Branch,45.00,card,,gift
+G-2048,2026-10-14,D-1008,Emory Thistlewaite,110.00,card,P-1008,gift
+G-2119,2026-10-14,D-1021,Phoebe Gracewell,110.00,cash,P-1021,gift
+G-2146,2026-10-14,D-1029,Yardley Ottoline,250.00,check,P-1029,gift
+G-2151,2026-10-14,D-1031,Beatrix Yarwood,175.00,check,P-1031,gift
+G-2110,2026-10-15,D-1019,Nolwenn Eastgate,120.00,cash,P-1019,gift
+G-2134,2026-10-15,D-1025,Theodora Kirkbride,200.00,check,P-1025,gift
+B-039,2026-10-16,,Cardinal processing deposit,155.00,sweep,,batch
+G-2038,2026-10-16,D-1007,Delphia Sablewright,85.00,check,P-1007,gift
+G-2137,2026-10-16,D-1026,Ulric Lambourne,155.00,cash,P-1026,gift
+G-2105,2026-10-17,D-1018,Mercer Dunmore,140.00,card,P-1018,gift
+G-2123,2026-10-19,D-1022,Quenby Hollowell,95.00,cash,P-1022,gift
+G-2153,2026-10-19,D-1032,Caleb Ashdown,65.00,cash,P-1032,gift
+G-2075,2026-10-20,D-1014,Ivo Yarwood,46.00,cash,,gift
+G-2091,2026-10-20,D-1016,Kendrick Birchall,150.00,cash,P-1016,gift
+G-2140,2026-10-21,D-1027,Verena Midwinter,97.00,cash,P-1027,gift
+G-2155,2026-10-21,D-1033,Delphia Birchall,145.00,check,P-1033,gift
+G-2082,2026-10-22,D-1015,Junia Ashdown,46.00,cash,,gift
+G-2115,2026-10-22,D-1020,Osric Fennimore,180.00,check,P-1020,gift
+G-2191,2026-10-22,D-1313,Junia Hollowell,100.00,card refund,,refund
+B-040,2026-10-23,,Cardinal processing deposit,200.00,sweep,,batch
+G-2143,2026-10-23,D-1028,Wilhelmina Norcross,60.00,card,P-1028,gift
+G-2127,2026-10-24,D-1023,Rosalind Ingleby,75.00,cash,P-1023,gift
+G-2149,2026-10-25,D-1030,Ansel Wexcombe,78.00,cash,P-1030,gift
+G-2131,2026-10-26,D-1024,Silas Jessop,130.00,check,P-1024,gift
+G-2099,2026-10-27,D-1017,Lavinia Coldstream,160.00,check,P-1017,gift
+G-2162,2026-10-28,D-1310,Gideon Eastgate,25.00,card,,gift
+B-041,2026-10-30,,Cardinal processing deposit,25.00,sweep,,batch
+G-2184,2026-11-03,D-1315,Lavinia Jessop,110.00,card,,gift
+B-042,2026-11-06,,Cardinal processing deposit,110.00,sweep,,batch
+G-2059,2026-11-10,D-1012,Odile Branch,45.00,card,,gift
+B-043,2026-11-13,,Cardinal processing deposit,45.00,sweep,,batch
+G-2049,2026-11-14,D-1008,Emory Thistlewaite,102.00,check,P-1008,gift
+G-2120,2026-11-14,D-1021,Phoebe Gracewell,110.00,card,P-1021,gift
+G-2147,2026-11-14,D-1029,Yardley Ottoline,250.00,cash,P-1029,gift
+G-2152,2026-11-14,D-1031,Beatrix Yarwood,175.00,cash,P-1031,gift
+G-2111,2026-11-15,D-1019,Nolwenn Eastgate,120.00,card,P-1019,gift
+G-2135,2026-11-15,D-1025,Theodora Kirkbride,200.00,cash,P-1025,gift
+G-2039,2026-11-16,D-1007,Delphia Sablewright,65.00,card,P-1007,gift
+G-2138,2026-11-16,D-1026,Ulric Lambourne,155.00,check,P-1026,gift
+G-2106,2026-11-17,D-1018,Mercer Dunmore,140.00,card,P-1018,gift
+G-2157,2026-11-17,D-1034,Emory Coldstream,240.00,check,P-1034,gift
+G-2124,2026-11-19,D-1022,Quenby Hollowell,95.00,card,P-1022,gift
+G-2154,2026-11-19,D-1032,Caleb Ashdown,65.00,cash,P-1032,gift
+B-044,2026-11-20,,Cardinal processing deposit,680.00,sweep,,batch
+G-2092,2026-11-20,D-1016,Kendrick Birchall,150.00,card,P-1016,gift
+G-2141,2026-11-21,D-1027,Verena Midwinter,97.00,cash,P-1027,gift
+G-2156,2026-11-21,D-1033,Delphia Birchall,145.00,cash,P-1033,gift
+G-2116,2026-11-22,D-1020,Osric Fennimore,180.00,cash,P-1020,gift
+G-2144,2026-11-23,D-1028,Wilhelmina Norcross,60.00,card,P-1028,gift
+G-2128,2026-11-24,D-1023,Rosalind Ingleby,75.00,card,P-1023,gift
+G-2158,2026-11-24,D-1035,Florence Dunmore,289.00,cash,P-1035,gift
+G-2150,2026-11-25,D-1030,Ansel Wexcombe,78.00,cash,P-1030,gift
+G-2132,2026-11-26,D-1024,Silas Jessop,130.00,cash,P-1024,gift
+B-045,2026-11-27,,Cardinal processing deposit,135.00,sweep,,batch
+G-2100,2026-11-27,D-1017,Lavinia Coldstream,160.00,cash,P-1017,gift
+G-2171,2026-11-29,D-1312,Ivo Gracewell,55.00,card,,gift
+G-2160,2026-12-01,D-1310,Gideon Eastgate,35.00,card,,gift
+B-046,2026-12-04,,Cardinal processing deposit,90.00,sweep,,batch
+G-2060,2026-12-10,D-1012,Odile Branch,45.00,card,,gift
+B-047,2026-12-11,,Cardinal processing deposit,45.00,sweep,,batch
+G-2188,2026-12-12,D-1315,Lavinia Jessop,120.00,check,,gift
